@@ -7,7 +7,7 @@
 #   ./deploy.sh domains           — sync domains catalog index
 #   ./deploy.sh local-models      — sync the Local Models umbrella and its nested pages
 #   ./deploy.sh local-models-layers — sync only the layer simulator page
-#   ./deploy.sh local-lane        — sync only the Local Lane report index
+#   ./deploy.sh local-lane        — sync the Local Lane report and linked assets
 #   ./deploy.sh operator-shell    — sync the Operator Shell page
 #   ./deploy.sh failure-details   — sync the Phoenix Boundary Results page
 #   ./deploy.sh local-model-role-suitability — sync the Local Model Role Suitability page
@@ -200,7 +200,7 @@ case "$TARGET" in
         rsync_push "$LOCAL_ROOT/bulkhead-tau/domains/SensorAgents/TennisAgent/data/papers/match_pool_2023/" "$REMOTE_ROOT/bulkhead-tau/domains/SensorAgents/TennisAgent/data/papers/match_pool_2023/"
         ;;
     local-lane)
-        rsync_push "$LOCAL_ROOT/local-models/local-lane/index.html" "$REMOTE_ROOT/local-models/local-lane/index.html"
+        rsync_push "$LOCAL_ROOT/local-models/local-lane/" "$REMOTE_ROOT/local-models/local-lane/"
         ;;
     local-lane-qwen38)
         rsync_push "$LOCAL_ROOT/local-models/local-lane/qwen38/" "$REMOTE_ROOT/local-models/local-lane/qwen38/"
