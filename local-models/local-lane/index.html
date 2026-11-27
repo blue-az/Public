@@ -1,407 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Local Lane | Local benchmark program | Bulkhead τ</title>
-    <meta name="description" content="A single comparison table of repair outcomes, task time, loaded decode and TTFT across RTX 3090 local models and a GPT-6 Luna subscription reference.">
-    <link rel="stylesheet" href="../../bulkhead-tau/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Lane — Workflow Profile Results | Bulkhead τ</title>
+    <meta name="description" content="Profile-specific local model task and probe results, reported separately for single- and dual-RTX 3090 setups.">
+    <link rel="stylesheet" href="local-lane.css">
 </head>
 <body>
-    <div class="page">
-
-        <header class="header">
-            <span class="badge">Benchmark program · updated 25 Nov 2026</span>
+    <main class="page">
+        <header class="masthead">
+            <a class="eyebrow" href="../">Bulkhead τ · Local models</a>
             <h1>Local Lane</h1>
-            <p class="subtitle">One table compares repair outcomes, task time, loaded decode and TTFT across local model profiles and a hosted subscription reference. Routes, sample sizes and metric provenance are explicit; it is not a single rank.</p>
+            <p class="lede">Workflow results by tested profile</p>
+            <p class="intro">These are snapshots of specific model, runtime, and hardware profiles—not a universal model ranking. Task outcomes, task time, HTTP response time, TTFT, and decode rate are separate measurements.</p>
+            <p class="date">Data through 25 November 2026</p>
         </header>
 
-        <nav class="nav" aria-label="Bulkhead τ">
-            <a href="../../bulkhead-tau/index.html">Home</a>
-            <a href="../">Local Models</a>
-            <a href="#power-ranking">Power ranking</a>
-            <a href="#headline-results">Repair comparison</a>
-            <a href="#fusion-bonsai">Fusion results</a>
-            <a href="#standard-l012">Prompt guidance results</a>
-        </nav>
-
-        <section class="section" id="power-ranking">
-            <h2>E9 power-ranking plan</h2>
-            <p>The selected rule is two-stage: establish one-card eligibility, apply the L2 quality admission gate, then report end-to-end wall-clock order separately for each timed task. Quality is a gate, not a weighted score. L1/L0 are separate diagnostics; unlike tasks are not combined into one overall number.</p>
-            <table class="table">
-                <thead><tr><th>Dimension</th><th>Current rule</th><th>Evidence status</th></tr></thead>
-                <tbody>
-                    <tr><td>Eligibility</td><td>Whole model resident on one 24 GB card at the pinned context; placement and resident share proven.</td><td>Must be verified for the frozen roster.</td></tr>
-                    <tr><td>Quality gate</td><td>L2: three tasks × six trials; at least 15/18 overall and no task below 4/6. Scope violations are reported separately.</td><td>Historical quality observations do not pre-clear a model for this campaign.</td></tr>
-                    <tr><td>Timing order</td><td>Short and long task end-to-end wall-clock reported separately; no cross-task composite.</td><td>Cross-model speed claims are withdrawn pending matched, fully pinned sampling.</td></tr>
-                </tbody>
-            </table>
-            <p class="note"><strong>No current E9 rank is published here.</strong> The selected comparison uses 29 trials per eligible model: an L2 quality gate, then separate short- and long-task timing. That matched campaign has not run, so historical results are not presented as a current E9 ranking.</p>
-            <p class="note"><strong>Separate workflow timing snapshots:</strong> <a href="single-card-workflow-timing.png">Got One Card? single-card profile card (PNG)</a> · <a href="got-duals-workflow-timing.png">Got Duals? dual-card profile card (PNG)</a>. Their short-task, CSV-repair and fixed-probe metrics are profile-specific and are not an E9 or model-only rank.</p>
+        <section class="results" aria-labelledby="single-title">
+            <div class="section-heading">
+                <div>
+                    <p class="kicker">One-card profiles</p>
+                    <h2 id="single-title">Single RTX 3090</h2>
+                </div>
+                <p class="cohort">llama.cpp b12619 · Q4_K_M · GPU0</p>
+            </div>
+            <p class="scroll-hint">On a narrow screen, scroll the table horizontally to see all metrics.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Single-card results table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Model profile</th>
+                            <th scope="col">Task screen<br><span>18 attempts</span></th>
+                            <th scope="col">Short task<br><span>median, s</span></th>
+                            <th scope="col">CSV repair<br><span>median attempt, s</span></th>
+                            <th scope="col">HTTP probe<br><span>median, s</span></th>
+                            <th scope="col">TTFT<br><span>ms</span></th>
+                            <th scope="col">Decode<br><span>tok/s</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Qwen3.6-35B-A3B</th>
+                            <td>18 pass</td><td>4.8</td><td>8.0</td><td>1.898</td><td>90.7</td><td>140.95</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Gemma4-26B</th>
+                            <td>17 pass · 1 fail</td><td>6.1</td><td>13.6</td><td>2.502</td><td>80.6</td><td>105.50</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Qwen3.8-27B</th>
+                            <td>18 pass</td><td>13.1</td><td>24.4</td><td>6.416</td><td>194.2</td><td>40.93</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Inkling-2-Mini UD</th>
+                            <td>17 pass · 1 fail</td><td>16.4</td><td>61.2</td><td>4.988</td><td>307.8</td><td>53.90</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">Each profile met the task-screen admission rule (at least 15/18 overall and 4/6 on every task); two profiles nevertheless recorded one task failure. Short-task median: n=3. CSV-repair median: n=6.</p>
         </section>
 
-        <section class="section" id="headline-results">
-            <!-- LOCAL-LANE-DASHBOARD-TABLE:START -->
-            <h2>Repair outcomes across prompt guidance</h2><p>The matrix is 5 tasks × 3 guidance levels × 6 attempts per task-level cell (90 cells). Rows are grouped in a fixed profile order, not ranked. Profiles and carriers differ; do not read these figures as a universal model winner. Task-time sums are not elapsed run time. Decode and time-to-first-token are separate probes with the sample count shown. Open each evidence status for its source and limitations.</p><div class="table-wrap"><table class="table" style="min-width: 1000px; table-layout: fixed;"><colgroup><col style="width:26%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:22%"><col style="width:16%"></colgroup><thead><tr><th>Model, profile and overall result</th><th>Plan supplied (30 cells)</th><th>Files named (30 cells)</th><th>Goal only (30 cells)</th><th>Time and service probes</th><th>Evidence</th></tr></thead><tbody><tr><td><strong>Qwen3.6-35B Q4_K_M / Ollama C1</strong><br><small>TestBench RTX 3090 GPU0, single card · Ollama C1, 16K context, single RTX 3090</small><br><small>Overall: 89 pass / 1 fail / 0 unproven<br><small>90/90 recorded</small></small></td><td>30 pass · 0 fail · 0 unproven</td><td>30 pass · 0 fail · 0 unproven</td><td>29 pass · 1 fail · 0 unproven</td><td>Task-time sum: 15.08 min<br>Median task: 8.10 s<br>Loaded decode: 152.6 tok/s (n=2)<br>TTFT: not measured in verified packet</td><td><details><summary>Saved packet</summary><p>The C1 quality and decode result files are present in comparison-c1-3090-20261001-r3. Decode had two measured calls after the warm-up; no comparable TTFT measurement is in that packet. The task-time total is a sum of cell timers, not elapsed wall time.</p><p class="note">Evidence: C1 90-cell packet and loaded-decode packet</p></details></td></tr><tr><td><strong>Qwen3.8-27B Q4 / Prism CUDA F0</strong><br><small>TestBench RTX 3090 GPU0, single card · Prism CUDA F0, single RTX 3090</small><br><small>Overall: 84 pass / 6 fail / 0 unproven<br><small>90/90 recorded</small></small></td><td>30 pass · 0 fail · 0 unproven</td><td>30 pass · 0 fail · 0 unproven</td><td>24 pass · 6 fail · 0 unproven</td><td>Task-time sum: 27.88 min<br>Median task: not comparable<br>Loaded decode: not measured in verified packet<br>TTFT: not measured in verified packet</td><td><details><summary>Legacy summary; primary packet unavailable</summary><p>The counts and task-time total are preserved from the field plan and FLINT-POWER-RANKING-001 outcome. That outcome says the cited standard-l012-20260930-r2 primary packet was absent from the checked operator-control-plane and TestBench locations. Do not treat this row as primary-packet-verified or rank it until that evidence is recovered.</p><p class="note">Evidence: Field plan and Flint outcome summary; original packet unavailable</p></details></td></tr><tr><td><strong>Bonsai 2 27B PQ2_0 / Prism CUDA F0</strong><br><small>TestBench RTX 3090 GPU0, single card · Prism CUDA F0, single RTX 3090</small><br><small>Overall: 76 pass / 14 fail / 0 unproven<br><small>90/90 recorded</small></small></td><td>30 pass · 0 fail · 0 unproven</td><td>27 pass · 3 fail · 0 unproven</td><td>19 pass · 11 fail · 0 unproven</td><td>Task-time sum: 45.80 min<br>Median task: not comparable<br>Loaded decode: not measured in verified packet<br>TTFT: not measured in verified packet</td><td><details><summary>Legacy summary; primary packet unavailable</summary><p>The counts and task-time total are preserved from the field plan and FLINT-POWER-RANKING-001 outcome. That outcome says the cited standard-l012-20260930-r2 primary packet was absent from the checked operator-control-plane and TestBench locations. Do not treat this row as primary-packet-verified or rank it until that evidence is recovered.</p><p class="note">Evidence: Field plan and Flint outcome summary; original packet unavailable</p></details></td></tr><tr><td><strong>Gemma4-26B Q4_K_M / Ollama C1</strong><br><small>TestBench RTX 3090 GPU0, single card · Ollama C1, 16K context, single RTX 3090</small><br><small>Overall: 72 pass / 17 fail / 1 unproven<br><small>90/90 recorded</small></small></td><td>30 pass · 0 fail · 0 unproven</td><td>25 pass · 4 fail · 1 unproven</td><td>17 pass · 13 fail · 0 unproven</td><td>Task-time sum: 56.35 min<br>Median task: 12.80 s<br>Loaded decode: 116.7 tok/s (n=3)<br>TTFT: not measured in verified packet</td><td><details><summary>Contains unproven cell; not rank eligible</summary><p>The C1 quality and decode result files are present in comparison-c1-3090-20261001-r3. One L1 cell is unproven and is not counted as a fail. No comparable TTFT measurement is present in that packet. The task-time total is a sum of cell timers, not elapsed wall time.</p><p class="note">Evidence: C1 90-cell packet and loaded-decode packet</p></details></td></tr><tr><td><strong>Nemotron 3.5 Bolt 74B-A9B IQ2_XXS / llama.cpp</strong><br><small>TestBench RTX 3090 GPU0, single card · llama.cpp 0.7.0-dev, one RTX 3090</small><br><small>Overall: 89 pass / 1 fail / 0 unproven<br><small>90/90 recorded</small></small></td><td>30 pass · 0 fail · 0 unproven</td><td>30 pass · 0 fail · 0 unproven</td><td>29 pass · 1 fail · 0 unproven</td><td>Task-time sum: 26.99 min<br>Median task: 12.35 s<br>Loaded decode: 80.8 tok/s (n=1)<br>TTFT: 16.742 s (n=1)</td><td><details><summary>Saved packet</summary><p>The scored packet used the same task and grading hashes as the C1 reference but a different model quantization and llama.cpp runtime. The loaded-prompt stream probe is a separate n=1 client-stream measurement; its TTFT includes serving/request overhead. Do not infer an Ollama-equivalent rate or universal winner from this row.</p><p class="note">Evidence: Nemotron Bolt scored battery and loaded-prompt stream probe</p></details></td></tr><tr><td><strong>GPT-6 Luna / OpenAI Codex subscription</strong><br><small>Hosted GPT-6 Luna subscription route · hosted subscription; provider defaults except thinking off</small><br><small>Overall: 86 pass / 4 fail / 0 unproven<br><small>90/90 recorded</small></small></td><td>30 pass · 0 fail · 0 unproven</td><td>30 pass · 0 fail · 0 unproven</td><td>26 pass · 4 fail · 0 unproven</td><td>Task-time sum: 25.44 min<br>Median task: 13.10 s<br>Loaded decode: 111.1 tok/s (n=1)<br>TTFT: 1.752 s (n=1)</td><td><details><summary>Saved packet</summary><p>The 90-cell aggregate and its raw draw files are saved in NEMOTRON-BOLT-001. The loaded streaming probe is a separate n=1 Pi-client measurement; its TTFT includes Pi process and OAuth overhead, and output rate is not provider-side decode telemetry. Subscription quota delta was not recorded.</p><p class="note">Evidence: Luna 90-cell aggregate and loaded-prompt stream probe</p></details></td></tr><tr><td><strong>Flint 39.8B MoE NVFP4 / Ollama 0.40.9</strong><br><small>TestBench dual RTX 3090 · Ollama 0.40.9, two RTX 3090s, 60-minute hard stop</small><br><small>Overall: 50 pass / 23 fail / 0 unproven<br><small>73/90 recorded; 17 not run</small></small></td><td>19 pass · 4 fail · 0 unproven<br><small>7 not run (23/30)</small></td><td>20 pass · 5 fail · 0 unproven<br><small>5 not run (25/30)</small></td><td>11 pass · 14 fail · 0 unproven<br><small>5 not run (25/30)</small></td><td>Task-time sum: 48.90 min<br>Median task: not comparable<br>Loaded decode: not measured in verified packet<br>TTFT: not measured in verified packet</td><td><details><summary>Incomplete packet; not rank eligible</summary><p>The raw packet proves 50 pass, 23 fail, and 17 not run. Its 48.90 minutes is the sum of task timers for 73 cells, not elapsed run time. The 4.7-second median is L2-only and is not comparable with an all-level median. The prior page placed Flint last among measured rows by operator direction; the frozen protocol says incomplete rows receive no ranking position, so this generated table shows it as an incomplete diagnostic, not a rank.</p><p class="note">Evidence: FLINT-POWER-RANKING-001 result packet; incomplete at hard stop</p></details></td></tr></tbody></table></div>
-            <!-- LOCAL-LANE-DASHBOARD-TABLE:END -->
-            <h2>What this is</h2>
-            <p>I benchmark the three chips I have:</p>
+        <section class="results" aria-labelledby="dual-title">
+            <div class="section-heading">
+                <div>
+                    <p class="kicker">Two-card profiles</p>
+                    <h2 id="dual-title">Dual RTX 3090</h2>
+                </div>
+                <p class="cohort">Ollama 0.40.9 · profile settings shown per row</p>
+            </div>
+            <p class="scroll-hint">On a narrow screen, scroll the table horizontally to see all metrics.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Dual-card results table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Model profile</th>
+                            <th scope="col">Task screen<br><span>18 attempts</span></th>
+                            <th scope="col">Short task<br><span>median, s</span></th>
+                            <th scope="col">CSV repair<br><span>median attempt, s</span></th>
+                            <th scope="col">HTTP probe<br><span>median, s</span></th>
+                            <th scope="col">TTFT<br><span>ms</span></th>
+                            <th scope="col">Decode<br><span>tok/s</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Nemotron 3.5 Lightning 30B-A3B<br><span class="profile">Q4_K_M · p=0.95</span></th>
+                            <td>16 pass · 2 unproven</td><td>5.3</td><td>15.4</td><td>1.016</td><td>74.6</td><td>204.1</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Qwen3-Next-80B Instruct<br><span class="profile">Q4_K_M · p=0.8 · k=20</span></th>
+                            <td>16 pass · 2 unproven</td><td>6.8</td><td>50.95<sup>†</sup></td><td>2.542</td><td>119.8</td><td>95.4</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">† Separate CSV-only retest: 5 of 6 attempts passed and one qualified task failure. 50.95 s is the median across all six attempts, including the failure—not a successful-repair median. It is not pooled with the short-task or probe measurements.</p>
+            <p class="note">These dual-card rows use a different runtime and profile from the single-card rows above. Do not read across sections as a controlled single-versus-dual or model-only comparison. Dual-card results describe these tested profiles; they do not imply a second-card purchase recommendation.</p>
+        </section>
+
+        <section class="method" aria-labelledby="method-title">
+            <h2 id="method-title">How to read the measurements</h2>
             <ul>
-                <li><strong>RTX 3090, 24 GB</strong>, power capped at 320 W. The complete local comparison profiles use one card; the incomplete Flint diagnostic used two and is labeled separately. The pair is a capacity arrangement, not a faster single-card measurement. <em>Moved after the historical hardware table was written:</em> both cards now sit in the test bench. Measurements dated 21 Sep 2026 or later were taken there.</li>
-                <li><strong>RTX 2080, 8 GB</strong>, originally in a headless test bench (i3-9100F, 15 GB RAM, Debian 12); now in the controller desktop. Its rows below predate the swap.</li>
-                <li><strong>Ryzen AI MAX 390</strong> with Radeon 8050S and 27 GB of unified memory, in a Flow Z13, running Vulkan rather than ROCm.</li>
-            </ul>
-            <p>The latest results below come from retained run packets identified by name, with their sample sizes and configurations. Luna's hosted battery now has six draws per task/level, matching the local rows' 90-cell denominator; its provider and sampler remain distinct. Older measurements remain historical evidence, not extra trials to add to new scores. Corrections are stated rather than numbers quietly replaced.</p>
-            <p><strong>The earlier measurement standard, as of 8 Sep.</strong> Models run as shipped. Only context length, temperature, thinking (off), the prompt and the probe length are pinned. Speed means measured task wall clock under a realistic prompt, not decode rate on an empty cache. That historical ranking describes each model at its shipped defaults, not at its best; the new matched cohorts declare their shared sampler separately.</p>
-            <p><strong>The current seat is <code>qwen3.6:35b</code>.</strong> The repair comparison reports task outcomes; interactive use, not this table, determines the seat.</p>
-            <p>The descriptive guidance names apply to the current matched repair battery. Archived experiments retain their original L0/L1/L2 identifiers because older protocols may use different rung semantics; do not map those historical labels onto the guidance conditions above.</p>
-            <p>An earlier version of this page ranked the two chips by decode rate. It is archived in the site repository, and the sections below explain which of its numbers were wrong and why.</p>
-        </section>
-
-        <section class="section" id="fusion-bonsai">
-            <h2>Native Fusion results (separate workload)</h2>
-            <p>Fusion is a separate multi-step tool-use workload, not part of the repair table or its ranking. The median task times below are model- and profile-specific; the two serving profiles must not be pooled.</p>
-            <p>TennisAgent Fusion v2, formerly called Fusion L3, is a separate multi-step tool-use benchmark. Six tasks cover linked evidence, missing and invalid data, weather provenance, count reconciliation and contrasting evidence states. Each profile ran six trials per task on one RTX 3090 on Testbench. The task set is shared; the serving profiles are not.</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>Model / profile</th><th>Fusion passes</th><th>Median task s</th><th>Total task min, 36 cells</th><th>Unproven</th></tr></thead>
-                    <tbody>
-                    <tr><td>Qwen3.8 27B Q4_K_M<sup>1</sup></td><td>36/36</td><td>10.583</td><td>6.50</td><td>0</td></tr>
-                    <tr><td>Bonsai 2 27B PQ2_0<sup>1</sup></td><td>36/36</td><td>5.837</td><td>4.08</td><td>0</td></tr>
-                    <tr><td>Qwen3.6 35B Q4_K_M<sup>2</sup></td><td>36/36</td><td>3.261</td><td>1.96</td><td>0</td></tr>
-                    <tr><td>Gemma4 26B Q4_K_M<sup>2</sup></td><td>36/36</td><td>3.330</td><td>2.00</td><td>0</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>Runner, tools, frozen databases, model server and telemetry all ran on Testbench. The six-task canary passed for each model and is excluded from the table. All 224 request-gate checks, including canaries, passed in the Prism cohort. Model loading, fixture checks and before/after placement verification are outside the reported task timer. <sup>1</sup> PrismML CUDA 12.8 cohort; <sup>2</sup> Ollama 0.32.12 C1 cohort. Fusion medians are reported within each cohort only.</p>
-            <p class="note">Same measured quality means the same pass count under this frozen, bounded, partly lexical grader. It does not establish general quality equivalence. Shared settings were 16K context, 4,096-token output cap, temperature 0.7, top_p 0.8, top_k 20, seed 1234, and thinking/speculation off. Models ran sequentially on GPU0; conversation cache was erased between cells, with normal reuse within a task. Placement was attributed before and after each cell, not monitored continuously.</p>
-            <p class="note">Evidence packets: <code>fusion-native-llama-20260930</code> (Prism profile) and <code>fusion-native-c1-20261001</code> (Ollama C1 profile), complete. Tasks and grader were unchanged. Required fixture states and counts passed; optional missing weather-column and unrelated Babolat-data warnings remain documented in the Prism packet.</p>
-        </section>
-
-        <section class="section" id="standard-l012">
-            <h2>Prompt-guidance matrix</h2>
-            <p>The current five-task, three-guidance-level matrix is shown in the dashboard-generated table above. <strong>Goal only</strong> (former L0) supplies the goal; <strong>Files named</strong> (former L1) supplies filenames; <strong>Plan supplied</strong> (former L2) includes a plan. These labels describe prompt support, not a difficulty scale. The result table is not repeated here; its evidence status and configuration travel with each row.</p>
-            <p>The two Prism F0 rows are retained in the table above as legacy summaries because their cited primary results packet is unavailable in the audited locations. Their decode and all-level median fields remain blank until the source packet is recovered.</p>
-            <details>
-                <summary>Earlier 29 Sep plan-supplied-only cohort (archival L2): the two Bonsai loops still stand</summary>
-                <p>The separate <code>bonsai-l2-20260929</code> run recorded Qwen at 30/30, median 13.2 s, total 6.0 min and 121 agent turns; Bonsai at 28/30, median 7.5 s, total 8.7 min and 252 turns. Both used the same fork, GPU and sampler within that run.</p>
-                <p>Two Bonsai CSV-repair trials looped until they exhausted the 16K context. The runner classified those two nonpasses as unproven; placement was checked before each model's batch, not per cell. The fresh 30/30 plan-supplied result does not erase those observations, prove looping is fixed, or establish which protocol difference caused the change. Keep the cohorts separate.</p>
-            </details>
-        </section>
-
-        <section class="section" id="historical-ranking">
-            <h2>Withdrawn historical hardware ordering</h2>
-            <p>These earlier hardware rows are retained as an audit trail only. Their cross-model speed comparisons are withdrawn pending matched sampling; the displayed former positions and ratios are not a valid current ordering. The mixed-denominator quality column was removed. The repair matrix above is a separate workload and does not supply the E9 power-ranking gate.</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>#</th><th>Chip</th><th>Model</th><th>Arch</th><th>short task s</th><th>long task s</th><th>Speed</th></tr></thead>
-                    <tbody>
-                    <tr><td>1</td><td>RTX 3090</td><td><code>qwen3.6:35b</code> (seat)</td><td>MoE</td><td>8.8</td><td>15.6</td><td><strong>1.99</strong></td></tr>
-                    <tr><td>2=</td><td>RTX 3090</td><td><code>gemma4:26b</code></td><td>MoE</td><td>13.0</td><td>38.9</td><td>1.00</td></tr>
-                    <tr><td>2=</td><td>RTX 3090</td><td><code>qwen3.8:27b</code></td><td>dense</td><td>18.1</td><td>32.4</td><td>0.96</td></tr>
-                    <tr><td>4</td><td>MAX 390</td><td><code>qwen3.6:35b</code></td><td>MoE</td><td>27.3</td><td>40.6</td><td>0.72</td></tr>
-                    <tr><td>5=</td><td>MAX 390</td><td><code>gemma4:26b</code></td><td>MoE</td><td>26.3</td><td>132.4</td><td>0.39</td></tr>
-                    <tr><td>5=</td><td>MAX 390</td><td><code>qwen3.8:27b</code></td><td>dense</td><td>35.3</td><td>96.8</td><td>0.39</td></tr>
-                    <tr><td>7</td><td>RTX 3090</td><td><code>gemma4:31b</code></td><td>dense</td><td>36.4</td><td>128.4</td><td>0.33</td></tr>
-                    <tr><td>8</td><td>RTX 2080</td><td><code>gemma4:26b</code></td><td>MoE</td><td>41.3</td><td>171.6</td><td>0.27 (0.23 to 0.31)</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p><strong>Every row is one card.</strong> This is a single-GPU ranking: one RTX 3090,
-            one MAX 390, one RTX 2080, each running the model by itself. That is how I run them, and
-            it is the only configuration these numbers describe.</p>
-
-            <p><strong>Two models were removed rather than re-measured</strong>, because they cannot
-            be measured here at all. <code>gpt-oss:120b</code> is a 60.9 GB blob and
-            <code>qwen3-next</code> is 46.9 GB, against 24 GB of VRAM. Any figure either one ever
-            produced on this machine was a multi-card or partly-host-RAM number wearing a
-            single-card label. They are mentioned under
-            <a href="#capacity">what a second card is for</a> and are not ranked.
-            <code>gpt-oss:120b</code>'s quality counts stand where they are cited.
-            <code>qwen3-next</code>'s are withdrawn: they were measured with the Thinking variant
-            run in non-thinking mode (see the <a href="../instrument-log/">Instrument Log</a>).</p>
-
-            <p><strong>Eight is the whole list, not a cut from a longer one.</strong> Four models have wall clock in the corrected configuration on a single RTX 3090, three on the MAX 390 and one on the RTX 2080, which comes to eight. Several further models have quality data but no wall clock under the corrected protocol, so they cannot be placed here at all. The ranking grows when those are re-run, not when the cutoff is moved.</p>
-            <p>Rows 2 and 3 are joint second. Bootstrapping the RTX 3090 ranking over warm trials and pass counts puts <code>qwen3.8:27b</code> ahead of <code>gemma4:26b</code> in only 79.1% of draws, which is not separable. Every other adjacent pair on that chip is ordered at 98.7% or better, and <code>qwen3.6:35b</code> takes first in every draw.</p>
-            <p><strong>The RTX 2080 row is the weakest evidence in the table.</strong> That fixture ran three trials rather than four, so its warm mean rests on n=2 where every other row has n=3, and its long task was still falling across those two trials, 218.6 s then 124.5 s. Its two per-task ratios spread from 0.23 to 0.31, wider than the gap between several adjacent rows above it. Read the row as placing the card in this neighbourhood, not as fixing it at 0.27, and note the direction: with the long task still coming down, 0.27 more likely understates the card than flatters it. It is also the only roster member that runs on the 8 GB card at a usable rate, so there is no second 2080 row to check it against. Note it does not <em>fit</em> that card: its experts run from host RAM, as the correction further down sets out.</p>
-            <details>
-                <summary>Why the old quality column was removed</summary>
-                <p>It mixed accumulated RTX 3090 seat-corpus counts (51/51, 149/178, 63/63 and 28/33), an 18-cell MAX 390 floor battery (18/18, 16/18 and 18/18), and a 15-cell RTX 2080 battery (15/15). Those denominators are not interchangeable. The historical counts remain here for provenance, not as a matched comparison or a score to combine with the fresh prompt-guidance and Fusion tables.</p>
-            </details>
-        </section>
-
-        <section class="section">
-            <h2>Decode speed does not predict finishing</h2>
-            <p>Five models, two E9 tasks, n=2 each, dual RTX 3090, 5 Sep.</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>Model</th><th>decode tok/s</th><th>task wall clock s</th><th>output tokens</th><th>tool calls</th></tr></thead>
-                    <tbody>
-                    <tr><td><code>qwen3.8:27b</code></td><td>73.8</td><td>28.8</td><td>788</td><td>4.8</td></tr>
-                    <tr><td><code>qwen3.6:35b</code></td><td>126.6</td><td>29.0</td><td>1,380</td><td>7.0</td></tr>
-                    <tr><td><code>gemma4:26b</code></td><td><strong>214.1</strong></td><td>34.7</td><td>3,366</td><td>5.8</td></tr>
-                    <tr><td><code>gpt-oss:120b</code></td><td>35.1</td><td>91.4</td><td>921</td><td>6.2</td></tr>
-                    <tr><td><code>gemma4:31b</code></td><td>34.8</td><td>117.1</td><td>2,715</td><td>4.8</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>The fastest decoder is not the fastest finisher. <code>gemma4:26b</code> decodes 2.9x faster than <code>qwen3.8:27b</code> and finishes later, because it writes four times the output tokens. That is why the standard moved from decode rate to task wall clock. One correction to this run: its wall clock included about 4.5 s per trial of ledger bookkeeping, since removed. The ranking above is re-measured without it.</p>
-            <p>Decode rate also depends on the prompt. The same probe under a ~12.8k-token prompt, the loaded condition that matches my actual use, shows every model losing throughput, but by very different amounts:</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>Model</th><th>decode, 121-token prompt</th><th>decode, ~12.8k-token prompt</th><th>change</th></tr></thead>
-                    <tbody>
-                    <tr><td><code>gemma4:26b</code></td><td>226</td><td>170.1</td><td>-25%</td></tr>
-                    <tr><td><code>qwen3.8:27b</code></td><td>78.1</td><td>62.3</td><td>-21%</td></tr>
-                    <tr><td><code>gemma4:31b</code></td><td>37.7</td><td>33.8</td><td>-11%</td></tr>
-                    <tr><td><code>qwen3.6:35b</code></td><td>130.0</td><td>127.7</td><td>-2%</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>Because the gap is model-dependent there is no conversion factor between the two. A decode figure means nothing without the prompt length it was measured under.</p>
-        </section>
-
-        <section class="section">
-            <h2>Across machines</h2>
-            <p>The rows above interleave three chips on purpose. What they show when read by machine rather than by rank:</p>
-            <p><strong>Quality rank transfers between chips. Speed rank does not.</strong> Both the desktop and the MAX 390 put <code>qwen3.6:35b</code> and <code>qwen3.8:27b</code> at ceiling with <code>gemma4:26b</code> below. There is no single chip multiplier either. The MAX 390 penalty runs from 1.95x to 3.40x against the same model on the RTX 3090 and reverses between tasks, so any single "N times slower" figure for this chip is wrong. That is also why the MAX 390's fastest model on the short task is not its fastest overall: <code>gemma4:26b</code> reads the prompt quicker than the seat and then loses three times the ground on the long one.</p>
-            <p>Stated confound: the MAX 390 ran ollama 0.32.13 against the desktop's 0.32.12. That affects cross-chip magnitudes, not ordering within a chip. MAX 390 quality is 18 cells per model, shown as a rate. Its numbers also depend on power state, so write the power state down or throw the number out.</p>
-            <p>A headless test bench with an 8 GB RTX 2080 reproduces the desktop's correctness (15/15 against the desktop's 28/30 on the same tasks) at 3.8x the wall clock, 141.1 s against 37.1 s. And capping VRAM on the 3090 is a good stand-in for a smaller card: a simulated 8 GB envelope ran <code>gemma4:26b</code> at 31.55 tok/s against a real 2080's 31.02, 1.7% apart.</p>
-            <p>What the 8 GB card can hold decides everything else about it. Same probe, <code>num_ctx</code> 16384, ollama 0.32.12:</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>Model</th><th>Class</th><th>Dense layers on the card</th><th>MoE experts</th><th>VRAM used</th><th>decode tok/s</th><th>same probe, RTX 3090</th></tr></thead>
-                    <tbody>
-                    <tr><td><code>gemma4:26b</code></td><td>MoE</td><td>31 of 31</td><td><strong>host RAM</strong></td><td>7,416 MiB</td><td>31.02</td><td>226</td></tr>
-                    <tr><td><code>qwen3.8:27b</code></td><td>dense</td><td>16 of 66</td><td>n/a</td><td>6,438 MiB</td><td>3.80</td><td>74 to 77</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>The dense model is the smaller file and runs 8.2x slower, because only 24% of its layers fit.</p>
-            <p><strong>Correction, 12 Sep 2026. The <code>gemma4:26b</code> row was published as fully GPU-resident and it never was.</strong> That row previously read "31 of 31" with no other placement column, which reads as the whole model on the card. It is not. <code>gemma4:26b</code> is a 17.33 GB MoE blob whose full residency needs about 16.7 GB of VRAM; the card has 8,192 MiB with roughly 7.4 GB free. Ollama's own fitting pass resolves that shortfall by moving <em>every expert tensor to system RAM</em> and keeping only dense weights on the GPU, then logs <code>offloaded 31/31 layers to GPU</code>. Both statements are true and they describe different things: the layer counter counts layers, not experts.</p>
-            <p>This is checked, not inferred. Ten separate loads of this model on this card, from 20:19 on 11 Sep to 02:52 on 12 Sep, every one recording <code>all MoE tensors moved to system memory</code> with a shortfall of about 11.5 GB. Free VRAM ranged 6,478 to 7,413 MiB across those loads and never changed the outcome. <strong>This model has never been GPU-resident on this card and cannot be.</strong></p>
-            <p><strong>What that does and does not change.</strong> The 31.02 tok/s figure stands as measured, but it is a <em>mixed-placement</em> rate, not a resident one, and it is fragile in a way a resident rate would not be: the experts are memory-mapped from the model file, so decode depends on whether host RAM can cache them. Measured on the same card at the same placement, with the host under pressure, the same model returns <strong>4.0 tok/s with about 580 major page faults per token and 38% iowait</strong>, an 8x swing with nothing on the GPU changing. Quality is untouched and is reported separately: 15/15 on this battery, 17/18 across the 11 Sep runs. Mixed placement changes how fast a row was produced, not whether it was right.</p>
-            <p><strong>The instrument lesson.</strong> <code>offloaded 31/31 layers to GPU</code> is not sufficient evidence of MoE residency, and neither is <code>ollama ps</code>, which reported this model at 1.22 GB with a "25%/75% CPU/GPU" split while <code>nvidia-smi</code> showed the process holding 7,202 MiB. Only the load-time fitting decision, or a per-device VRAM measurement checked against the model's known full-residency requirement, establishes where an MoE model actually sits. The measurement standard has been changed accordingly, and no MoE residency claim on this site now rests on layer counts alone.</p>
-            <p><strong>Still open: the Ryzen AI MAX 390 MoE rows.</strong> No fitting-pass evidence was captured in any run on that machine, so the same defect can be neither confirmed nor ruled out there. It is also an APU with unified memory, where the device-versus-host distinction is not the same question. Those rows are flagged pending a fresh load with the fit log captured.</p>
-            <p>The bench remains the functional-testing host, and anything about memory stays on the desktop.</p>
-        </section>
-
-        <section class="section">
-            <h2>Memory, context and placement</h2>
-            <p><strong>Pin <code>num_ctx</code>.</strong> <code>gemma4:26b</code> ships with a default context of 262,144 tokens. Unpinned, its cache takes it from 19.7 GB to 39.3 GB and splits it across both cards, and decode drops from 214.4 to 139.9 tok/s (n=6 interleaved, ranges do not overlap). The 35% loss was the oversized cache, not the split.</p>
-            <p><strong>Splitting a model across two cards costs almost nothing when it fits on one.</strong> With context pinned, moving four models between one card and two changed decode by -4.7% to +9.3%, and under a realistic prompt by -8.0% to +6.7%. Decode walks the layers in order, so the two cards never work at once, and what crosses between them per token is tiny. What splitting does cost is about 1.4 GB of VRAM.</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>Model</th><th>solo tok/s</th><th>dual tok/s</th><th>decode</th><th>solo prefill</th><th>dual prefill</th></tr></thead>
-                    <tbody>
-                    <tr><td><code>gemma4:26b</code> (control, one card either way)</td><td>171.3</td><td>170.1</td><td>+0.7%</td><td>3.5 s</td><td>3.5 s</td></tr>
-                    <tr><td><code>qwen3.6:35b</code></td><td>132.7</td><td>124.4</td><td>+6.7%</td><td>4.8 s</td><td><strong>3.9 s</strong></td></tr>
-                    <tr><td><code>qwen3.8:27b</code></td><td>56.4</td><td>61.3</td><td>-8.0%</td><td>11.1 s</td><td>11.0 s</td></tr>
-                    <tr><td><code>gemma4:31b</code></td><td>33.7</td><td>33.8</td><td>-0.3%</td><td>14.2 s</td><td><strong>8.5 s</strong></td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>The exception is prefill. Two of four models read their prompt much faster on two cards, <code>gemma4:31b</code> by 40% and <code>qwen3.6:35b</code> by 19%. I do not know why. My first explanation, that they were short of headroom on one card, was tested the same evening and did not hold.</p>
-            <p id="capacity"><strong>What a second card is for, and what it is not.</strong> It buys
-            capacity: room for a model that does not fit, a longer context that stays on the GPU,
-            or two models resident at once. For a model that already fits, at a short context, it
-            does not buy decode speed: splitting cost 1.4 GB and moved decode between -4.7% and
-            +9.3%, because decode walks the layers in order and the two cards never work at once.
-            If you run one model that fits, at modest context, one good card is enough.</p>
-
-            <p><strong>Where capacity turns into speed</strong> (measured 28-29 Sep 2026 on a headless
-            test bench with two RTX 3090s, a different host from the rows above, so compare ratios,
-            not absolute figures):</p>
-            <ul>
-                <li><strong>A filled context.</strong> <code>gemma4:31b</code> with 118k tokens actually
-                in context decoded at 17.7 tok/s on two cards and 1.2 on one, once the cache pushed
-                layers to the CPU.</li>
-                <li><strong>A long prompt.</strong> Two cards read prompts 157% faster at 118k tokens.
-                The gain holds even at 7k (41% faster), where the model still fits on one card.</li>
-                <li><strong>Two different models at once.</strong> One per card, neither slows the
-                other measurably. Both on one card, they cannot batch together and must swap: 3 to
-                5.4 times slower, all of it reload.</li>
-                <li><strong>A model that does not fit.</strong> <code>qwen3-next</code> (50 GB) ran at
-                72.6 tok/s on two cards against 25.6 on one. <code>nemotron-3.5-lightning</code>
-                (25.4 GB) is borderline: it runs on one card at about two-thirds of its two-card
-                speed.</li>
-            </ul>
-
-            <p><strong>Where the second card earns its place.</strong> At a configured context of 131,072 with a ~12.8k-token prompt, <code>qwen3.8:27b</code> ran at 61.4 tok/s on two cards and 11.2 on one, about 5.5x apart. This is a configured-capacity sweep, not a prompt-length sweep, and placement on the one-card side was not captured, so how much of that comes from spilling to CPU is provisional. Two models also fit side by side on the pair up to a context of 32,768, which makes switching between them take 0.6 s instead of a full reload.</p>
-            <p><strong>Spilling to the CPU is expensive.</strong> Forcing layers of <code>gemma4:26b</code> onto the CPU (empty-cache probe, n=3) took it from 224.8 tok/s at 31 of 31 layers on the GPU to 172.7 at 30 of 31. One layer cost 23%. All four measured points fit a fixed 1.34 ms per CPU-resident layer. Whether that cost carries over to other models is not established. A rough estimate for <code>qwen3.8:27b</code> comes out near 5.5 ms per layer, but it divides a VRAM shortfall by an assumed layer count rather than counting layers, so it is arithmetic, not a measurement. And a dense model near its memory limit does not slow down smoothly: <code>gemma4:31b</code> at a reduced GPU layer count passed two tasks 3/3 and timed out on others. The limit is a stall with task-dependent odds, not a wall.</p>
-            <p>The interactive version of this is <a class="back-link" href="../layers/">Where the Layers Go</a>.</p>
-        </section>
-
-        <section class="section">
-            <h2>Archived E9 ladder: the quality ceiling and the noise floor</h2>
-            <p><strong>Small samples lie.</strong> One cell, <code>gemma4:26b</code> on <code>csv-summarize-repair</code>, had produced 5/6, 6/6 and 6/6 in separate runs, two of them read as clean results. At n=100 its true pass rate is 75/100. Six trials cannot distinguish that from 100%. Every result is now labelled with the evidence tier its sample size supports.</p>
-            <p><strong>In this archived E9 ladder, the hard rung was saturated while the easier rung still separated models.</strong> These legacy L0/L1/L2 rungs are from an older protocol, not the prompt-guidance conditions in the current table. At legacy L2 the roster tops out the E9 tasks. At legacy L1 the same tasks still separate models: <code>gemma4:31b</code> and <code>gpt-oss:120b</code> 30/30, <code>qwen3.8:27b</code> 26/30, <code>gemma4:26b</code> 24/30. Three fixtures that had been written and never run came back 18/18 for all seven models tested. The top of the ladder is exhausted.</p>
-            <p>Decode class does not predict correctness either. <code>nemotron-3-nano</code> decodes at 121.2 tok/s and passed 0 of 18 cells, missing the implementation rather than timing out.</p>
-        </section>
-
-        <section class="section">
-            <h2>A tool-grounded consultant bench</h2>
-            <p>The newest bench asks consultant questions about a real medical-device registry, 2008 to 2025, three companies. The model gets a catalog of registered tools and one question at a time, has to actually call the tools against the live database within three turns, then commit an answer as JSON.</p>
-            <p>Each answer is scored three separate ways: <strong>protocol</strong> (well-formed turns), <strong>execution</strong> (it really called the tools when the task needs data) and <strong>truth</strong> (the answer matches ground truth computed independently by SQL over a pinned copy of the database, never taken from the tool path being judged). One task is planted: it asks about 2030, outside the data, and the only correct answer is that there is none.</p>
-            <p>Overnight on 10 Sep, one RTX 3090 per model:</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>Model</th><th>laps</th><th>task pass rate</th><th>tasks passed on every lap</th><th>never passed</th></tr></thead>
-                    <tbody>
-                    <tr><td><code>qwen3.8:27b</code></td><td>302</td><td><strong>83.3%</strong></td><td>01, 02, 03, 04, 06</td><td>05</td></tr>
-                    <tr><td><code>qwen3.6:35b</code></td><td>612</td><td>33.3%</td><td>04, 06 (06 on 611 of 612)</td><td>01, 02, 03, 05</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>It ran on off-peak electricity for under a dollar, estimated from the utility rate rather than metered.</p>
-            <p>Hosted models on the same bench, as controls:</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>Control</th><th>laps</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>06</th></tr></thead>
-                    <tbody>
-                    <tr><td>DeepSeek chat (OpenRouter)</td><td>13</td><td>3/13</td><td>13/13</td><td>0/13</td><td>13/13</td><td>0/13</td><td>11/12</td></tr>
-                    <tr><td>Claude Opus</td><td>1</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td><td>fail</td><td>pass</td></tr>
-                    <tr><td>GPT-5.6 Sol, reasoning off</td><td>1</td><td>fail</td><td>pass</td><td>pass</td><td>pass</td><td>fail</td><td>pass</td></tr>
-                    <tr><td>GPT-5.6 Terra, reasoning off</td><td>1</td><td>pass</td><td>pass</td><td>fail</td><td>pass</td><td>fail</td><td>pass</td></tr>
-                    <tr><td>GPT-5.6 Luna, reasoning medium</td><td>1</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td><td>fail</td><td>pass</td></tr>
-                    <tr><td>GPT-5.6 Luna, reasoning off</td><td>2</td><td>1 of 2</td><td>1 of 2</td><td>0 of 2</td><td>2 of 2</td><td>0 of 2</td><td>0 of 2</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p><strong>Task 05 fails on every model tested</strong>, local and hosted, including a frontier model with reasoning on. That uniformity turned out to name a mechanism, not a bench defect. CPB allows five tool actions. The intuitive route asks for each company's 2024 and 2025 portfolio separately, needs six calls, and exhausts the budget before a final answer. A valid three-call route uses <code>get_year_over_year_growth</code> once per company, then aggregates the returned category rows and computes company-level YoY. The repeated miss is therefore a tool-path, planning-budget, and arithmetic failure mode. It is not a general ranking.</p>
-            <p>Everything except DeepSeek is a single lap and cannot be ranked against hundreds of local laps. Within this harness, though, the local 27b passes tasks 01 and 03 on every one of 302 laps, where DeepSeek managed 3 of 13 and 0 of 13.</p>
-            <p><strong>Testbench remeasurement, 24 Sep:</strong> a fresh native 30-lap same-seat replication at the historical 65K configuration and a separate clean 30-lap E9-pin leg both passed tasks 01, 02, 03, 04 and 06 on every lap and missed only Task 05. That is a configuration-invariance result within this bench: the same task pattern held across a 4x context change and temperature 1 versus 0.8. The two 30-lap legs are a configuration comparison on one RTX 3090, not a replacement for the historical high-n series or a general model ranking.</p>
-            <p>Two hosted controls are left out on purpose. Claude Sonnet and Claude Haiku were driven through a command-line path that still exposed my account's own connected tools. Haiku replied that the bench's tools were not in its toolkit and named its email tools instead, and Sonnet answered "no data" without calling anything. That is the harness, not the models. It also shows a property of the bench: a model that refuses the tools still passes the 2030 task, so 1 of 6 is the score for doing nothing.</p>
-        </section>
-
-        <section class="section">
-            <h2>What reasoning effort costs</h2>
-            <p>The same six tasks on GPT-5.6 Luna through a subscription, one lap with reasoning off and one at medium, 10 Sep. Token counts come from the API's own usage report and are priced at list, $1.25 per million input tokens and $10 per million output.</p>
-            <div class="table-wrap">
-                <table class="table">
-                    <thead><tr><th>Luna, same six tasks</th><th>pass</th><th>turns</th><th>input tokens</th><th>output tokens</th><th>reasoning tokens</th><th>cost at list</th></tr></thead>
-                    <tbody>
-                    <tr><td>reasoning off</td><td>2/6</td><td>17</td><td>11,722</td><td>782</td><td>0</td><td>$0.0225</td></tr>
-                    <tr><td>reasoning medium</td><td>5/6</td><td>23</td><td>23,054</td><td>7,248</td><td>5,229</td><td>$0.1013</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>Reasoning tokens are 72% of the output and about half the cost of the lap. Turning it on cost 4.5x as much and passed 2.5x as many tasks, which works out to 1.8x the cost per task solved. At list price, one lap is about two cents with reasoning off and ten with it on. A single lap did not visibly move the subscription's usage meter.</p>
-            <p>This is also what makes subscription value measurable: the bill is flat, and the list value of the tokens used is now counted per lap.</p>
-        </section>
-
-        <section class="section">
-            <h2>What this does not say</h2>
-            <ul>
-                <li>It does not rank hosted models. Those rows are single laps, except DeepSeek at 13.</li>
-                <li>It does not claim local models match frontier models in general. The consultant bench is six bounded tasks over one database.</li>
-                <li>It does not explain the two-card prefill advantage. That is an open finding.</li>
-                <li>It does not show any model at its best. Speculative-decoding depth is inherited from each model's defaults and differs across the roster. <code>qwen3.8:27b</code> runs at a draft depth of 4 against a measured optimum of 8 on the 3090, so its speed figures are a floor.</li>
-                <li>It does not treat these numbers as fault-free. Seventeen measurement faults were caught while producing them, each one a number that looked like a finding. They are listed in the <a class="back-link" href="../instrument-log/">Instrument Log</a>.</li>
+                <li>Task-screen counts record correctness outcomes; they are not a weighted score or timing measure.</li>
+                <li>Short-task medians use three trials. CSV-repair attempt medians use six; failed and unproven attempts remain visible as reported.</li>
+                <li>HTTP response time, time to first generated stream text (TTFT), and decode throughput are separate probes. TTFT is not the time to the first user-visible answer.</li>
+                <li>These results describe the stated hardware/runtime profiles and bounded tasks. They do not establish general coding ability or overall model superiority.</li>
             </ul>
         </section>
 
-        <section class="section">
-            <h2>Correction and re-measurement, 22 Sep 2026</h2>
-            <p>Every E9 row on this page was re-run on 22 Sep with a harness that records
-            what it was measuring. 130 cells across both hosts, <strong>none of them
-            unproven</strong>. The protocol those runs followed is now published separately, at
-            <a href="../benchmarks/">Benchmark definitions</a>, and generated from the same file
-            the harness reads rather than restated here.</p>
-
-            <p><strong>The hardware moved.</strong> The two 3090s are now in the test bench and
-            the 2080 is in the controller desktop. The bullets above are marked accordingly. No
-            row below was re-normalised for the swap, because a row means the machine it ran on.</p>
-
-            <p><strong>Two claims above no longer hold.</strong></p>
-            <ul>
-                <li>The MAX 390 ran <code>qwen3.8:27b</code>'s long task in <strong>48.0 s</strong>,
-                not 96.8 s. That breaks the joint sixth place: <code>qwen3.8</code> now separates
-                from <code>gemma4:26b</code> on that chip rather than tying it.</li>
-                <li>&ldquo;The MAX 390's fastest model on the short task is <code>gemma4:26b</code>&rdquo;
-                is no longer true: the seat reads the prompt quicker, 20.2 s against 22.0 s.</li>
-            </ul>
-            <p>The stated MAX 390 penalty of 1.95x to 3.40x also widens to roughly 1.5x to 4.0x
-            against the same models on a 3090. The point that no single multiplier exists for this
-            chip stands; the published range does not.</p>
-
-            <p><strong>Placement is now proved per cell, and it was not before.</strong> The
-            September native rows ran with the residency gate disabled and an empty process list
-            captured at preflight, so where those models sat was never established. Runs now
-            attribute GPU memory to the measuring daemon's own process tree and fail closed if a
-            model spans cards. The 22 Sep rows were taken on one pinned card.</p>
-
-            <p><strong>Pinning a card is not the same as clearing it.</strong> The 22 Sep rows ran
-            on one pinned card that was not verified <em>empty</em> first, and a partly occupied
-            card is slower in a way nothing in the trace records. Runs now check the card down to
-            its idle floor before launch. The effect is not uniform: re-measured on a cleared card,
-            <code>qwen3.6:35b</code>'s long task came in at 19.8 s against 28.2 s, while
-            <code>qwen3.8:27b</code>'s held at 20.1 s against 18.8 s.</p>
-
-            <p><strong>The evidence that legacy L1 still separates models is thinner than it reads.</strong>
-            Above, the legacy L1 result is given as <code>gemma4:31b</code> and <code>gpt-oss:120b</code>
-            at 30/30, <code>qwen3.8:27b</code> at 26/30 and <code>gemma4:26b</code> at 24/30. Both
-            models at the top of that list are now off the single-card roster:
-            <code>gpt-oss:120b</code> at 60.9&nbsp;GB cannot produce a single-card number at all,
-            and <code>gemma4:31b</code> was ruled off on 26 Sep &mdash; at Ollama's default 32k
-            context it puts 7% on the CPU and takes 74&ndash;213&nbsp;s per call, and at the
-            pinned 16k it runs in about 10&nbsp;s but is still not an E9 model. So the spread that
-            makes L1 look discriminating is carried largely by models that are not in the race.
-            Whether legacy L1 separates the <em>eligible</em> roster is an open question, not a
-            finding &mdash; and it matters, because legacy L2 is saturated and legacy L1 is where
-            the ordering would have to come from.</p>
-
-            <p><strong>The long-task gap between the two qwen models is not established.</strong>
-            The ranking above has them 2.1x apart on the long task on a 3090, 15.6 s against 32.4 s.
-            A paired run on 25 Sep &mdash; single 3090, same daemon, minutes apart, cleared card,
-            <code>num_ctx</code> 16,384 and temperature 0.8 on both, six warm trials each &mdash;
-            put them <strong>1.6% apart</strong>: 19.8 s against 20.1 s, with ranges that overlap
-            almost entirely. The short task is not in question and moved the other way, widening to
-            2x with non-overlapping ranges, 7.6 s against 15.1 s. That run is on the test bench's
-            3090 rather than the desktop's, so it does not re-normalise the row; what it removes is
-            the <em>finding</em>. The long task's spread reaches 84% of its own mean between
-            identical trials, so at n=3 it cannot resolve a difference this size and the draw
-            decides the ordering. The seat's first place rests on the short task and on quality,
-            both of which hold; its <strong>1.99</strong> speed figure does not.</p>
-
-            <p><strong>Some failures were never capability failures.</strong> Two kinds were being
-            summed into one pass count:</p>
-            <ul>
-                <li><strong>Out-of-scope files.</strong> <code>gemma4:26b</code> writes scratch
-                test files (<code>test_tmp.py</code>, <code>test_solution.py</code>,
-                <code>repro.py</code>) while solving a task, and the scope check counts that as a
-                failure. Most of its published legacy L2 gap is this, not a wrong answer.</li>
-                <li><strong>Context truncation.</strong> Nine failed cells across both hosts ended
-                at the pinned 16,384-token ceiling with no answer to grade &mdash; the battery then
-                reported an empty result, which reads exactly like a wrong implementation. Part of
-                <code>gemma4:26b</code>'s collapse at the easier legacy rungs is this.</li>
-            </ul>
-            <p>Both are now recorded as their own classes. A pass count that mixes them with
-            capability misses is measuring three things and reporting one.</p>
-
-            <p><strong>And one instrument fault, caught live.</strong> Loading
-            <code>gemma4:26b</code> on 22 Sep, <code>ollama ps</code> reported 1.17 GB while
-            <code>nvidia-smi</code> showed 19,282 MiB held by that process. The
-            <a href="../instrument-log/">Instrument Log</a> already lists this API as unreliable for
-            footprint; it remains unreliable, and no placement claim here rests on it.</p>
-        </section>
-
-        <section class="section">
-            <h2>Related</h2>
-            <ul>
-                <li><a href="../layers/">Where the Layers Go</a>: interactive layer spill and the decode-to-wall-clock inversion.</li>
-                <li><a href="qwen38/">Qwen 3.6 vs 3.8</a>: same architecture, new weights, and the ceiling item the local field sits under.</li>
-                <li><a href="../benchmarks/">Benchmark definitions</a>: what each benchmark measures, generated from the harness's own definition file.</li>
-                <li><a href="../instrument-log/">The Instrument Log</a>: every measurement fault caught in this program.</li>
-                <li><a href="../../capture-integrity/">Capture Integrity</a>: the model did not fail the protocol, the terminal did.</li>
-                <li>Papers: <a href="../../bulkhead-tau/generated-papers/the-default-draft-is-too-deep.html">The Default Draft Is Too Deep</a>, <a href="../../bulkhead-tau/generated-papers/dedicated-vs-unified-memory.html">Dedicated 24 GB Beats Unified 27 GB</a>, <a href="../../bulkhead-tau/generated-papers/slow-is-not-smart.html">Slow Is Not Smart</a>, <a href="../../bulkhead-tau/generated-papers/when-local-llm-clusters-do-not-help.html">When Local LLM Clusters Do Not Help</a>, <a href="../../bulkhead-tau/generated-papers/local-models-cost-frontier-tokens.html">Local Models Cost Frontier Tokens</a>.</li>
-            </ul>
-        </section>
-
-        <footer class="footer">
-            <p>Bulkhead τ · Local Lane · rewritten 11 Sep 2026</p>
-            <p><a href="../../bulkhead-tau/index.html">Home</a> &nbsp;·&nbsp; <a href="../">Local Models</a></p>
+        <footer>
+            <a href="../../bulkhead-tau/">Bulkhead τ</a>
         </footer>
-    </div>
+    </main>
 </body>
 </html>
