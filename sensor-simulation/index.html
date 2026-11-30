@@ -30,18 +30,18 @@
         .hero-brand { color: var(--accent-blue); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 10px; }
         .subtitle { color: #888; font-size: 1.2rem; margin-top: 15px; max-width: 600px; margin-left: auto; margin-right: auto; }
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 60px auto;
             padding: 0 20px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
         }
         .lane-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 40px;
+            padding: 32px;
             text-decoration: none;
             color: inherit;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -56,6 +56,7 @@
         }
         .lane-card.proximity:hover { border-color: var(--accent-blue); box-shadow: 0 10px 30px rgba(33, 150, 243, 0.1); }
         .lane-card.zepp:hover { border-color: var(--accent-green); box-shadow: 0 10px 30px rgba(76, 175, 80, 0.1); }
+        .lane-card.practice:hover { border-color: #b69cff; box-shadow: 0 10px 30px rgba(182, 156, 255, 0.12); }
         
         .lane-icon { font-size: 2.5rem; margin-bottom: 25px; }
         .lane-title { font-size: 1.8rem; font-weight: bold; margin-bottom: 12px; }
@@ -71,12 +72,14 @@
         }
         .proximity .lane-role { background-color: rgba(33, 150, 243, 0.15); color: var(--accent-blue); }
         .zepp .lane-role { background-color: rgba(76, 175, 80, 0.15); color: var(--accent-green); }
+        .practice .lane-role { background-color: rgba(182, 156, 255, 0.15); color: #b69cff; }
         
         .lane-desc { color: #aaa; flex-grow: 1; font-size: 1.1rem; }
         .cta { margin-top: 35px; font-weight: 700; color: var(--accent-blue); display: flex; align-items: center; }
         .cta::after { content: '→'; margin-left: 10px; transition: transform 0.2s; }
         .lane-card:hover .cta::after { transform: translateX(5px); }
         .zepp .cta { color: var(--accent-green); }
+        .practice .cta { color: #b69cff; }
 
         footer {
             text-align: center;
@@ -84,6 +87,9 @@
             color: #555;
             font-size: 0.9rem;
             border-top: 1px solid var(--border-color);
+        }
+        @media (max-width: 960px) {
+            .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 768px) {
             .container { grid-template-columns: 1fr; }
@@ -119,6 +125,16 @@
                 Extracting physical meaning from opaque debug signals.
             </div>
             <div class="cta">View Microscope Dashboard</div>
+        </a>
+
+        <a href="practice/" class="lane-card practice">
+            <div class="lane-icon">📊</div>
+            <div class="lane-title">Practice Session Reviews</div>
+            <div class="lane-role">Real-Device Evidence</div>
+            <div class="lane-desc">
+                Per-session Watch raw-motion and Zepp-event snippets, keeping user-reported routine blocks separate from recorded events and uncertain matches.
+            </div>
+            <div class="cta">View Practice Sessions</div>
         </a>
     </div>
 

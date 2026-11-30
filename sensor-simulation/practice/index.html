@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Practice Session Index | Sensor Simulation Lab</title>
+    <style>
+        :root { color-scheme: dark; --bg: #10141d; --panel: #191f2b; --line: #303a4a; --text: #e7edf5; --muted: #a0aaba; --cyan: #53c7e8; --green: #4ade80; --amber: #fbbf24; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+        header { border-bottom: 1px solid var(--line); padding: 20px max(22px, calc((100vw - 1120px) / 2)); }
+        header a { color: var(--cyan); text-decoration: none; font-size: 14px; }
+        main { max-width: 1120px; margin: 0 auto; padding: 48px 22px 72px; }
+        .eyebrow { color: var(--cyan); font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+        h1 { margin: 10px 0 8px; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; }
+        .intro { max-width: 760px; color: var(--muted); margin: 0 0 34px; }
+        .session { position: relative; display: block; padding: 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: inherit; text-decoration: none; transition: transform .18s, border-color .18s, background .18s; }
+        .session:hover { transform: translateY(-3px); border-color: var(--cyan); background: #1d2634; }
+        .tag { display: inline-flex; padding: 4px 9px; border-radius: 99px; background: #113647; color: #a6eaff; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .session h2 { margin: 12px 0 5px; font-size: 24px; }
+        .date { color: var(--muted); font-size: 14px; }
+        .session p { max-width: 800px; color: #c0cad8; }
+        .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+        .stats span { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; color: #d9e3ef; font-size: 13px; }
+        .stats strong { color: var(--green); }
+        .cta { margin-top: 16px; color: var(--cyan); font-weight: 750; }
+        .cta::after { content: " →"; }
+        .note { margin-top: 28px; padding: 14px 16px; border-left: 3px solid var(--amber); background: #1d2430; color: var(--muted); font-size: 13px; }
+        footer { border-top: 1px solid var(--line); padding: 22px; color: #778397; text-align: center; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header><a href="../index.html">← Sensor Simulation Lab</a></header>
+    <main>
+        <div class="eyebrow">Bulkhead τ · Real-device practice archive</div>
+        <h1>Practice Session Reviews</h1>
+        <p class="intro">Per-session views pair Apple Watch raw-motion traces with Zepp event records. Planned routine components, recorded events, unmatched motion candidates, and user-reported notes are shown separately.</p>
+
+        <a class="session" href="2026-11-30-express-forehand/">
+            <span class="tag">First session · 30 November 2026</span>
+            <h2>Express 30-Shot Forehand Routine</h2>
+            <div class="date">Apple Watch raw motion + Zepp · America/Phoenix</div>
+            <p>Three 10-rep snippets for the 5 / 10 / 5 / 10 routine. The user reports that only 2 of the 5 middle defensive forehands registered in Zepp; three Watch-only motion candidates are marked uncertain.</p>
+            <div class="stats">
+                <span><strong>30</strong> planned reps</span>
+                <span><strong>27</strong> Zepp event rows</span>
+                <span><strong>2 / 5</strong> defensive reps registered</span>
+                <span><strong>3</strong> Watch-only candidates</span>
+            </div>
+            <div class="cta">Open the 10-shot snippets</div>
+        </a>
+
+        <div class="note">Routine descriptions and shot/block labels are user-authored. Watch-only candidates are raw-motion evidence, not validated stroke classifications or coaching/medical conclusions.</div>
+    </main>
+    <footer>Bulkhead τ · Sensor Simulation Lab</footer>
+</body>
+</html>
