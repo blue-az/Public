@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Local Lane — Workflow Profile Results | Bulkhead τ</title>
-    <meta name="description" content="Separate single-card, dual-card, Z13-pending, and hosted Luna workflow profiles, ordered by normalized three-clock wall-time index within each local hardware cohort.">
-    <link rel="stylesheet" href="local-lane.css?v=20261205-power-rankings-v3">
+    <meta name="description" content="One overall wall-clock index ranking across single, dual, and hosted model profiles, with quality results shown separately.">
+    <link rel="stylesheet" href="local-lane.css?v=20261206-wall-clock-index-v8">
 </head>
 <body>
     <main class="page">
@@ -14,94 +14,86 @@
             <p class="section-label">PROFILE-SPECIFIC RESULTS</p>
             <h1>Local Lane</h1>
             <p class="lede">Workflow results by tested profile.</p>
-            <p class="intro">Each row describes a specific model, runtime, and hardware or provider route—not a universal ranking. Task outcomes, task wall time, probe wall time, TTFT, and throughput remain separate measurements.</p>
+            <p class="intro">One overall wall-clock index ranking across single, dual, and hosted profiles. Quality outcomes are shown alongside the index, so slow results rank lower even when quality is strong.</p>
             <div class="masthead-foot">
-                <p class="date">Data through 5 December 2026</p>
-                <span class="no-rank">COHORT INDEX · THREE CLOCKS</span>
+                <p class="date">Data through 7 December 2026</p>
+                <span class="no-rank">WALL-CLOCK INDEX · THREE MEASURES</span>
             </div>
         </header>
 
         <section class="results power-rankings" aria-labelledby="power-title">
             <div class="section-heading">
                 <div>
-                    <p class="kicker">TIMING-ONLY · COHORT-LOCAL ORDER</p>
+                    <p class="kicker">OVERALL WALL-CLOCK ORDER</p>
                     <h2 id="power-title">Power rankings</h2>
                 </div>
-                <p class="cohort">Lower three-clock index = faster</p>
+                <p class="cohort">Lower wall-clock index = faster</p>
             </div>
-            <p class="power-intro">Ranked by the normalized three-clock index: equal-weight mean of short-task, CSV-repair, and probe-wall median ratios. The index is normalized within each local hardware cohort, so ranks are not a global cross-hardware leaderboard. “Controlled?” describes how closely hardware, runtime, and workload align; it does not establish a model-only causal result. Luna is included as a hosted control; Z13 awaits a comparable profile.</p>
+            <p class="power-intro">The wall-clock index equally weights each profile’s short-task, CSV-repair, and probe-wall median after normalizing each against that clock’s fastest profile (4.05 s, 5.9455 s, and 1.016 s). It is a relative index, not total elapsed time. Quality is shown separately; it does not offset long wall times.</p>
             <p class="scroll-hint">Scroll the ranking table horizontally to see all columns.</p>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Power rankings by cohort-local three-clock wall-time index">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Overall wall-clock index rankings across single, dual, and hosted profiles">
                 <table class="power-table">
-                    <caption class="visually-hidden">Cohort-local power rankings by normalized three-clock wall-time index, including execution environment and control status</caption>
+                    <caption class="visually-hidden">Overall power rankings by wall-clock index, with TTFT, decode/stream rate, deployment type, and L2 quality outcomes</caption>
                     <thead>
                         <tr>
-                            <th scope="col">Rank<br><span>within cohort</span></th>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Deployment</th>
                             <th scope="col">Profile</th>
-                            <th scope="col">Where it runs</th>
-                            <th scope="col">Three-clock index<br><span>cohort-local · lower is faster</span></th>
-                            <th scope="col">Controlled?</th>
+                            <th scope="col">Wall-clock index<br><span>lower is faster</span></th>
+                            <th scope="col">TTFT<br><span>median, ms</span></th>
+                            <th scope="col">Decode / stream rate<br><span>tok/s</span></th>
+                            <th scope="col">L2 quality</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="rank-cohort"><th colspan="5">Single-card · one RTX 3090</th></tr>
-                        <tr><td class="rank-number">1</td><th scope="row">Qwen3.6-35B-A3B</th><td>TestBench · RTX 3090 GPU0 · llama.cpp b12619</td><td class="rank-index">1.00</td><td><span class="control-status control-matched">Yes — matched hardware, runtime, and workflow cohort; not a model-only causal test.</span></td></tr>
-                        <tr><td class="rank-number">2</td><th scope="row">Gemma4-26B</th><td>TestBench · RTX 3090 GPU0 · llama.cpp b12619</td><td class="rank-index">1.43</td><td><span class="control-status control-matched">Yes — matched hardware, runtime, and workflow cohort; not a model-only causal test.</span></td></tr>
-                        <tr class="qwen4-row"><td class="rank-number">3</td><th scope="row">Qwen4-35B-A3B</th><td>TestBench · RTX 3090 GPU0 + two CPU layers · llama-server b1-59b716523 · SSD</td><td class="rank-index">2.22</td><td><span class="control-status control-no">No — newer runtime, CPU spill, SSD weights, and diagnostic logging.</span></td></tr>
-                        <tr><td class="rank-number">4</td><th scope="row">Qwen3.8-27B</th><td>TestBench · RTX 3090 GPU0 · llama.cpp b12619</td><td class="rank-index">3.05</td><td><span class="control-status control-matched">Yes — matched hardware, runtime, and workflow cohort; not a model-only causal test.</span></td></tr>
-                        <tr><td class="rank-number">5</td><th scope="row">Inkling-2-Mini UD</th><td>TestBench · RTX 3090 GPU0 · llama.cpp b12619</td><td class="rank-index">4.56</td><td><span class="control-status control-matched">Yes — matched hardware, runtime, and workflow cohort; not a model-only causal test.</span></td></tr>
-
-                        <tr class="rank-cohort"><th colspan="5">Dual-card · two RTX 3090s</th></tr>
-                        <tr><td class="rank-number">1</td><th scope="row">Nemotron 3.5 Lightning 30B-A3B</th><td>TestBench · 2× RTX 3090 · Ollama 0.40.9</td><td class="rank-index">1.17</td><td><span class="control-status control-partial">Partial — shared dual-GPU Ollama lane; sampler differs across models.</span></td></tr>
-                        <tr class="qwen4-row"><td class="rank-number">2</td><th scope="row">Qwen4-35B-A3B</th><td>TestBench · 2× RTX 3090 · llama-server b1-59b716523</td><td class="rank-index">1.71</td><td><span class="control-status control-no">No — runtime and serving profile differ from the Ollama rows.</span></td></tr>
-                        <tr><td class="rank-number">3</td><th scope="row">Qwen3-Next-80B Instruct</th><td>TestBench · 2× RTX 3090 · Ollama 0.40.9</td><td class="rank-index">2.92</td><td><span class="control-status control-partial">Partial — shared dual-GPU Ollama lane; sampler differs; CSV index includes a qualified failure.</span></td></tr>
-
-                        <tr class="rank-cohort"><th colspan="5">Hosted control · not local GPU</th></tr>
-                        <tr class="hosted-rank-row"><td class="rank-number">Control</td><th scope="row">GPT-6 Luna<br><span class="profile">Task medians 13.2 / 15.75 s · probe 4.799 s (n=1)</span></th><td>Hosted · Pi / OpenAI Codex subscription</td><td class="rank-index unavailable">—</td><td><span class="control-status control-no">No cross-lane index — task schedule matched, but provider/network differ; probe is n=1.</span></td></tr>
-
-                        <tr class="rank-cohort"><th colspan="5">Z13 · separate device group</th></tr>
-                        <tr><td class="rank-number">Pending</td><th scope="row">Z13 profile</th><td>Z13 AMD · profile packet pending</td><td class="rank-index unavailable">—</td><td><span class="control-status control-pending">Pending comparable task and probe wall-clock data.</span></td></tr>
+                        <tr class="hosted-rank-row"><td class="rank-number">1</td><td><span class="deployment-badge deployment-hosted">Hosted</span></td><th scope="row">DeepSeek V4.1 Flash</th><td class="rank-index">1.45</td><td>223<sup>7</sup></td><td>118.1<sup>7</sup></td><td class="good">18/18 pass<sup>7</sup></td></tr>
+                        <tr><td class="rank-number">2</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Qwen3.6-35B-A3B</th><td class="rank-index">1.47</td><td>90.7</td><td>140.95</td><td class="good">18/18 pass</td></tr>
+                        <tr><td class="rank-number">3</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Nemotron 3.5 Lightning 30B-A3B</th><td class="rank-index">1.63</td><td>74.6</td><td>204.1</td><td class="unproven">16 pass · 2 unproven</td></tr>
+                        <tr><td class="rank-number">4</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Qwen3.6-35B-A3B</th><td class="rank-index">1.79</td><td>109.7</td><td>132.98</td><td class="good">18/18 pass<sup>2</sup></td></tr>
+                        <tr class="qwen4-row"><td class="rank-number">5</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Qwen4-35B-A3B</th><td class="rank-index">2.08</td><td>173.4</td><td>93.67</td><td class="good">18/18 pass</td></tr>
+                        <tr><td class="rank-number">6</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Gemma4-26B</th><td class="rank-index">2.09</td><td>80.6</td><td>105.50</td><td class="mixed">17 pass · 1 fail</td></tr>
+                        <tr class="qwen4-row"><td class="rank-number">7</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Qwen4-35B-A3B</th><td class="rank-index">3.25</td><td>220.8</td><td>63.60</td><td class="good">18/18 pass</td></tr>
+                        <tr class="hosted-rank-row"><td class="rank-number">8</td><td><span class="deployment-badge deployment-hosted">Hosted</span></td><th scope="row">GPT-6 Luna</th><td class="rank-index">3.72</td><td>916<sup>5</sup></td><td>~50<sup>4</sup></td><td class="good">18/18 pass<sup>3</sup></td></tr>
+                        <tr><td class="rank-number">9</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Qwen3-Next-80B Instruct</th><td class="rank-index">4.25</td><td>119.8</td><td>95.4</td><td class="unproven">16 pass · 2 unproven</td></tr>
+                        <tr><td class="rank-number">10</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Qwen3.8-27B</th><td class="rank-index">4.55</td><td>194.2</td><td>40.93</td><td class="good">18/18 pass</td></tr>
+                        <tr><td class="rank-number">11</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Inkling-2-Mini UD</th><td class="rank-index">6.42</td><td>307.8</td><td>53.90</td><td class="mixed">17 pass · 1 fail</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <section class="summary-grid" aria-label="Evidence groups">
+        <section class="summary-grid" aria-label="Ranked profiles by deployment">
             <article class="summary-card">
                 <span class="summary-value">5</span>
-                <div><h2>Single-card profiles</h2><p>Four b12619 rows plus separate Qwen4 CPU-spill profile</p></div>
+                <div><h2>Single</h2><p>ranked profiles</p></div>
             </article>
             <article class="summary-card">
-                <span class="summary-value">3</span>
-                <div><h2>Dual-card profiles</h2><p>Two RTX 3090s · multiple runtimes</p></div>
-            </article>
-            <article class="summary-card z13-summary">
-                <span class="summary-value">Z13</span>
-                <div><h2>Separate cohort</h2><p>Profile results pending</p></div>
+                <span class="summary-value">4</span>
+                <div><h2>Dual</h2><p>ranked profiles</p></div>
             </article>
             <article class="summary-card hosted-summary">
-                <span class="summary-value">1</span>
-                <div><h2>Hosted control</h2><p>GPT-6 Luna · subscription route</p></div>
+                <span class="summary-value">2</span>
+                <div><h2>Hosted</h2><p>ranked profiles</p></div>
             </article>
         </section>
 
         <div class="principle-banner">
             <span class="principle-mark" aria-hidden="true">τ</span>
-            <p><strong class="legend-teal">NORMALIZED THREE-CLOCK INDEX IS THE PRIMARY SORT.</strong> It equally weights short-task, CSV-repair, and probe-wall ratios within each displayed local GPU cohort. The three individual orders stay separate; probe wall is not task-completion wall.</p>
+            <p><strong class="legend-teal">ONE WALL-CLOCK ORDER.</strong> The wall-clock index equally weights short-task, CSV-repair, and probe-wall ratios across all eleven profiles. Quality outcomes are displayed separately; long wall times lower the rank.</p>
         </div>
 
         <section class="results single-results" aria-labelledby="single-title">
             <div class="section-heading">
                 <div>
-                    <p class="kicker">LOCAL GPU · ONE CARD</p>
-                    <h2 id="single-title">Single RTX 3090</h2>
+                    <p class="kicker">SINGLE-DEPLOYMENT DETAILS</p>
+                    <h2 id="single-title">Single profiles</h2>
                 </div>
-                <p class="cohort">One RTX 3090 · 5 profile records · runtime and placement per row</p>
+                <p class="cohort">Five profiles · supporting task and response measurements</p>
             </div>
             <p class="scroll-hint">Scroll the table horizontally to see all measurements.</p>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Single RTX 3090 profile results">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Single deployment profile results">
                 <table>
-                    <caption class="visually-hidden">Single RTX 3090 model profile outcomes and timing measurements</caption>
+                    <caption class="visually-hidden">Single deployment profile outcomes and timing measurements</caption>
                     <thead>
                         <tr>
                             <th scope="col">Model profile</th>
@@ -123,7 +115,7 @@
                             <td class="mixed">17 pass · 1 fail</td><td>6.1</td><td>13.6</td><td>2.502</td><td>80.6</td><td>105.50</td>
                         </tr>
                         <tr class="qwen4-row">
-                            <th scope="row">Qwen4-35B-A3B<br><span class="profile">UD Q4_K_M · llama-server b1-59b716523 · 40/42 GPU0, 2 CPU · SSD · 16K</span></th>
+                            <th scope="row">Qwen4-35B-A3B<br><span class="profile">SSD-backed · CPU-spill profile · 16K context</span></th>
                             <td class="good">18 pass<sup>‡</sup></td><td>10.7</td><td>17.55</td><td>4.237</td><td>220.8</td><td>63.60</td>
                         </tr>
                         <tr>
@@ -137,50 +129,25 @@
                     </tbody>
                 </table>
             </div>
-            <p class="note">Rows are sorted by the normalized three-clock index within the one-card profile set. Four rows use llama.cpp b12619; Qwen4 is a separate newer CPU-spill profile. The index orders observed workflow timing and is not a controlled model-only comparison. All profiles have 18 L2 attempts and met the admission rule; two recorded one task failure. Short-task median: n=3. CSV-repair median: n=6.</p>
-            <p class="note"><sup>‡</sup> Qwen4 single-card L2: 18/18 across three tasks, six trials each. Its 9/9 scored timed tasks passed. The row uses the SSD-backed 40/42 GPU0 plus 2 CPU profile, newer llama-server build, and diagnostic log verbosity 5; probe median is n=5 after one warm-up.</p>
-            <div class="clock-orders" aria-label="Single-card wall-clock orders">
-                <article class="clock-order task-clock"><h3>Short-task wall · fastest → slowest</h3><p>Qwen3.6 4.8 s → Gemma4 6.1 s → Qwen4 10.7 s → Qwen3.8 13.1 s → Inkling 16.4 s</p></article>
-                <article class="clock-order task-clock"><h3>CSV-repair wall · fastest → slowest</h3><p>Qwen3.6 8.0 s → Gemma4 13.6 s → Qwen4 17.55 s → Qwen3.8 24.4 s → Inkling 61.2 s</p></article>
-                <article class="clock-order probe-clock"><h3>Probe-response wall · fastest → slowest</h3><p>Qwen3.6 1.898 s → Gemma4 2.502 s → Qwen4 4.237 s → Inkling 4.988 s → Qwen3.8 6.416 s</p></article>
-            </div>
-            <div class="clock-index">
-                <div class="clock-index-heading">
-                    <h3>Normalized three-clock index <span>lower is faster</span></h3>
-                    <p>Equal-weight mean of each median divided by the fastest median for that clock. This is an index, not a measured serial-run total.</p>
-                </div>
-                <div class="table-scroll" tabindex="0" role="region" aria-label="Single-card normalized three-clock index">
-                    <table class="clock-index-table">
-                        <caption class="visually-hidden">Single-card ratios to the fastest median per clock and equal-weight three-clock index</caption>
-                        <thead><tr><th scope="col">Profile</th><th scope="col">Short ÷ best</th><th scope="col">CSV ÷ best</th><th scope="col">Probe ÷ best</th><th scope="col">Index</th></tr></thead>
-                        <tbody>
-                            <tr class="index-leading"><th scope="row">Qwen3.6</th><td>1.000</td><td>1.000</td><td>1.000</td><td class="index-value">1.00</td></tr>
-                            <tr><th scope="row">Gemma4</th><td>1.271</td><td>1.700</td><td>1.318</td><td class="index-value">1.43</td></tr>
-                            <tr class="qwen4-row"><th scope="row">Qwen4</th><td>2.229</td><td>2.194</td><td>2.232</td><td class="index-value">2.22</td></tr>
-                            <tr><th scope="row">Qwen3.8</th><td>2.729</td><td>3.050</td><td>3.380</td><td class="index-value">3.05</td></tr>
-                            <tr><th scope="row">Inkling</th><td>3.417</td><td>7.650</td><td>2.628</td><td class="index-value">4.56</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="clock-index-note">Reference medians: 4.8 s short task, 8.0 s CSV repair, 1.898 s probe. Ratios are calculated before display rounding. Runtime and placement differ; this orders observed profiles, not isolated model effects.</p>
-            </div>
+            <p class="note">Supporting measurements for the five Single profiles. All have 18 L2 attempts and met the admission rule; two recorded one task failure. Short-task median: n=3. CSV-repair median: n=6. Overall ranks appear above.</p>
+            <p class="note"><sup>‡</sup> Qwen4 Single L2: 18/18 across three tasks, six trials each. Its 9/9 scored timed tasks passed. This is the SSD-backed CPU-spill profile; probe median is n=5 after one warm-up.</p>
         </section>
 
         <section class="results dual-results" aria-labelledby="dual-title">
             <div class="section-heading">
                 <div>
-                    <p class="kicker">LOCAL GPU · TWO CARDS</p>
-                    <h2 id="dual-title">Dual RTX 3090 profiles</h2>
+                    <p class="kicker">DUAL-DEPLOYMENT DETAILS</p>
+                    <h2 id="dual-title">Dual profiles</h2>
                 </div>
-                <p class="cohort">Profile and runtime are named per row</p>
+                <p class="cohort">Four profiles · supporting task and response measurements</p>
             </div>
             <p class="scroll-hint">Scroll the table horizontally to see all measurements.</p>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Dual RTX 3090 profile results">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Dual deployment profile results">
                 <table>
-                    <caption class="visually-hidden">Dual RTX 3090 model profile outcomes and timing measurements</caption>
+                    <caption class="visually-hidden">Dual deployment profile outcomes and timing measurements</caption>
                     <thead>
                         <tr>
-                            <th scope="col">Model / runtime profile</th>
+                            <th scope="col">Model profile</th>
                             <th scope="col">L2 task screen</th>
                             <th scope="col">Short task<br><span>median, s</span></th>
                             <th scope="col">CSV repair<br><span>median attempt, s</span></th>
@@ -191,95 +158,74 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">Nemotron 3.5 Lightning 30B-A3B<br><span class="profile">Q4_K_M · Ollama 0.40.9 · p=0.95</span></th>
+                            <th scope="row">Nemotron 3.5 Lightning 30B-A3B</th>
                             <td class="unproven">16 pass · 2 unproven</td><td>5.3</td><td>15.4</td><td>1.016</td><td>74.6</td><td>204.1</td>
                         </tr>
+                        <tr>
+                            <th scope="row">Qwen3.6-35B-A3B<br><span class="profile">16K context · dual RTX 3090</span></th>
+                            <td class="good">18/18 pass<sup>2</sup></td><td>5.50</td><td>12.00</td><td>2.019</td><td>109.7</td><td>132.98</td>
+                        </tr>
                         <tr class="qwen4-row">
-                            <th scope="row">Qwen4-35B-A3B<br><span class="profile">UD Q4_K_M · llama-server b1-59b716523 · 16K context</span></th>
+                            <th scope="row">Qwen4-35B-A3B<br><span class="profile">16K context profile</span></th>
                             <td class="good">18/18 pass<sup>1</sup></td><td>6.8</td><td>10.25</td><td>2.886</td><td>173.4</td><td>93.67</td>
                         </tr>
                         <tr>
-                            <th scope="row">Qwen3-Next-80B Instruct<br><span class="profile">Q4_K_M · Ollama 0.40.9 · p=0.8 · k=20</span></th>
+                            <th scope="row">Qwen3-Next-80B Instruct</th>
                             <td class="unproven">16 pass · 2 unproven</td><td>6.8</td><td>50.95<sup>†</sup></td><td>2.542</td><td>119.8</td><td>95.4</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="note">Dual-card table rows are sorted by normalized three-clock index. † Separate CSV-only retest: 5/6 passed and one qualified task failure. 50.95 s is the median across all six attempts, including the failure—not a successful-repair median.</p>
-            <p class="note"><sup>1</sup> Qwen4's prior L2 screen covered three tasks with six trials each. Its task-timing row reuses that screen; the timed tasks and probe are separate evidence. Probe: one warm-up plus five scored requests, each generating 256 tokens with EOS ignored and prompt cache disabled. Qwen4 uses an isolated llama-server build, not the Ollama profile above; these rows are not a controlled runtime or model-only comparison.</p>
-            <div class="clock-orders" aria-label="Dual-card wall-clock orders">
-                <article class="clock-order task-clock"><h3>Short-task wall · fastest → slowest</h3><p>Nemotron 5.3 s → Qwen3-Next 6.8 s = Qwen4 6.8 s</p></article>
-                <article class="clock-order task-clock"><h3>CSV-repair wall · fastest → slowest</h3><p>Qwen4 10.25 s → Nemotron 15.4 s → Qwen3-Next 50.95 s<sup>†</sup></p></article>
-                <article class="clock-order probe-clock"><h3>Probe-response wall · fastest → slowest</h3><p>Nemotron 1.016 s → Qwen3-Next 2.542 s → Qwen4 2.886 s</p></article>
-            </div>
-            <div class="clock-index">
-                <div class="clock-index-heading">
-                    <h3>Normalized three-clock index <span>lower is faster</span></h3>
-                    <p>Equal-weight mean of each median divided by the fastest median for that clock. This is an index, not a measured serial-run total.</p>
-                </div>
-                <div class="table-scroll" tabindex="0" role="region" aria-label="Dual-card normalized three-clock index">
-                    <table class="clock-index-table">
-                        <caption class="visually-hidden">Dual-card ratios to the fastest median per clock and equal-weight three-clock index</caption>
-                        <thead><tr><th scope="col">Profile</th><th scope="col">Short ÷ best</th><th scope="col">CSV ÷ best</th><th scope="col">Probe ÷ best</th><th scope="col">Index</th></tr></thead>
-                        <tbody>
-                            <tr class="index-leading"><th scope="row">Nemotron</th><td>1.000</td><td>1.502</td><td>1.000</td><td class="index-value">1.17</td></tr>
-                            <tr><th scope="row">Qwen4</th><td>1.283</td><td>1.000</td><td>2.841</td><td class="index-value">1.71</td></tr>
-                            <tr><th scope="row">Qwen3-Next</th><td>1.283</td><td>4.971<sup>†</sup></td><td>2.502</td><td class="index-value">2.92</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="clock-index-note">Reference medians: 5.3 s short task, 10.25 s CSV repair, 1.016 s probe. <sup>†</sup> Qwen3-Next's CSV ratio uses the 50.95 s median across all six attempts, including one qualified failure.</p>
-            </div>
+            <p class="note">Supporting measurements for the four Dual profiles. Qwen3.6 Dual: one warm-up plus three scored short-task trials and one warm-up plus six scored CSV-repair trials; all nine scored timing tasks passed. L2 provenance is explained in note 2. † CSV-only retest: 5/6 passed and one qualified task failure. The 50.95 s figure is the median across all six attempts, including the failure—not a successful-repair median. Overall ranks appear above.</p>
+            <p class="note"><sup>1</sup> Qwen4's prior L2 screen covered three tasks with six trials each. Its task-timing row reuses that screen; the timed tasks and probe are separate evidence. Probe: one warm-up plus five scored requests, each generating 256 tokens with EOS ignored and prompt-cache reuse disabled.</p>
+            <p class="note"><sup>2</sup> Qwen3.6's 18/18 L2 screen was run on the Single deployment using the same Q4_K_M GGUF; it was not repeated on Dual. The Dual timing packet separately records 9/9 scored timing-task passes. Owner reports no observed speed or capacity degradation. This is reused model-level screen evidence, not an independent Dual L2 run.</p>
             <p class="note"><sup>†</sup> Qwen3-Next's 50.95 s CSV figure is the median across all six attempts, including one qualified failure.</p>
-        </section>
-
-        <section class="results z13-results" aria-labelledby="z13-title">
-            <div class="section-heading">
-                <div>
-                    <p class="kicker">LOCAL GPU · SEPARATE DEVICE GROUP</p>
-                    <h2 id="z13-title">Z13 cohort</h2>
-                </div>
-                <p class="cohort">Profile packet pending</p>
-            </div>
-            <p class="z13-note">Z13 stays its own hardware cohort. This page does not yet have its matched short-task, CSV-repair, and probe-wall profile set. When those results are ready, they will get separate per-clock orders and a cohort-only three-clock index, not a blended RTX 3090 or hosted ranking.</p>
         </section>
 
         <section class="results hosted-results" aria-labelledby="hosted-title">
             <div class="section-heading">
                 <div>
-                    <p class="kicker">HOSTED CONTROL · NOT LOCAL GPU</p>
-                    <h2 id="hosted-title">GPT-6 Luna</h2>
+                    <p class="kicker">HOSTED-DEPLOYMENT DETAILS</p>
+                    <h2 id="hosted-title">Hosted profiles</h2>
                 </div>
-                <p class="cohort hosted-cohort">Pi / OpenAI Codex subscription · thinking off</p>
+                <p class="cohort hosted-cohort">Pi · Codex subscription and OpenRouter API routes · thinking off</p>
             </div>
-            <p class="hosted-intro">A separately labeled subscription control. Task workflow was matched to the Qwen4 timing schedule; provider defaults and network path are not matched, so hosted wall time is not a local-speed comparison. One hosted profile is shown, so no hosted three-clock index is calculated.</p>
+            <p class="hosted-intro">Provider-specific hosted profiles using the shared L2 fixtures and task definitions. Carrier and route are named per profile; hosted wall times enter the overall index.</p>
             <p class="scroll-hint">Scroll the table horizontally to see all measurements.</p>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="GPT-6 Luna hosted control results">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Hosted profile outcomes and client-side timing results">
                 <table>
-                    <caption class="visually-hidden">GPT-6 Luna hosted task outcomes and client-side timing samples</caption>
+                    <caption class="visually-hidden">Hosted profile task outcomes and client-side timing samples</caption>
                     <thead>
                         <tr>
                             <th scope="col">Evidence</th>
                             <th scope="col">L2 quality screen</th>
                             <th scope="col">Short task<br><span>median, s</span></th>
                             <th scope="col">CSV repair<br><span>median attempt, s</span></th>
-                            <th scope="col">Probe wall<br><span>single response, s</span></th>
-                            <th scope="col">TTFT<br><span>ms</span></th>
-                            <th scope="col">Client stream<br><span>tok/s</span></th>
+                            <th scope="col">Probe wall<br><span>median, s</span></th>
+                            <th scope="col">TTFT<br><span>median, ms</span></th>
+                            <th scope="col">Decode / stream rate<br><span>tok/s</span></th>
+                            <th scope="col">Output tokens<br><span>median / range</span></th>
                         </tr>
                     </thead>
                     <tbody>
+                        <tr>
+                            <th scope="row">DeepSeek V4.1 Flash<br><span class="profile">OpenRouter · InferenceNet · Pi fixture carrier</span></th>
+                            <td class="good">18/18 pass<sup>7</sup></td>
+                            <td>4.05</td><td>5.95</td><td>2.388</td><td>223</td><td>118.1<sup>7</sup></td><td>256 / 256–256</td>
+                        </tr>
                         <tr class="luna-row">
                             <th scope="row">GPT-6 Luna<br><span class="profile">Hosted subscription · Pi route</span></th>
-                            <td class="good">18/18 shared tasks<sup>2</sup><br><span class="profile">30/30 full L2 battery</span></td>
-                            <td>13.2<sup>3</sup></td><td>15.75<sup>3</sup></td><td>4.799<sup>4</sup></td><td>815<sup>4</sup></td><td>56.85<sup>4</sup></td>
+                            <td class="good">18/18 pass<sup>3</sup></td>
+                            <td>13.2<sup>6</sup></td><td>15.75<sup>6</sup></td><td>5.350<sup>6</sup></td><td>916<sup>5</sup></td><td>~50<sup>4</sup></td><td>256 / 178–256<sup>6</sup></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="note"><sup>2</sup> Prior six-draw L2 evidence: 18/18 on the three tasks shared with Qwen4; all five L2 tasks scored 30/30. This quality cohort is separate from the new timing run.</p>
-            <p class="note"><sup>3</sup> New matched task-timing cohort: one warm-up plus n=3/n=6 scored trials; all nine scored trials passed. Same task fixtures, runner, grader, timing boundary, and schedule as Qwen4; provider sampling and caching remain uncontrolled.</p>
-            <p class="note"><sup>4</sup> One probe response (n=1), not a median: 223 output tokens, normal stop below the 256-token maximum. Wall and TTFT are client-side measurements; 56.85 tok/s is client stream rate, not provider-native decode. No subscription quota delta was captured. This single hosted observation is not ranked against local probe walls.</p>
+            <p class="note"><sup>3</sup> Luna's 18/18 is the six-draw result for the three tasks shared with the other ranked profiles. The broader five-task L2 battery is not included in this comparable count.</p>
+            <p class="note"><sup>4</sup> User estimate: Luna's decode/stream rate is ~50 tok/s. This is not provider-native telemetry.</p>
+            <p class="note"><sup>5</sup> Luna TTFT is a hosted client-side dispatch-to-first-text measurement, not directly apples-to-apples with local TTFT. The full-response wall-clock time is the user-visible completion measure used in the index.</p>
+            <p class="note"><sup>6</sup> Matched task timing: one warm-up plus n=3/n=6 scored trials; all nine scored trials passed. Same task fixtures, runner, grader, timing boundary, and schedule as Qwen4; provider sampling and caching remain uncontrolled. Probe: one warm-up plus five scored fixed-prompt calls; response-wall median 5.350 s (range 5.126–6.443), TTFT median 916 ms; output tokens median 256 (range 178–256), all within the 256-token cap. Wall and TTFT are hosted client-side measurements; provider-native decode telemetry is unavailable.</p>
+            <p class="note"><sup>7</sup> DeepSeek L2: 18/18 across ambiguous-anchor, strict-log-format, and csv-summarize-repair (six trials each); all cells passed route, cost, and integrity checks. Timing: one warm-up plus three scored short-task trials and one warm-up plus six scored CSV-repair trials; all nine scored tasks passed. Probe: one warm-up plus five scored calls, all returning 256 tokens; response-wall median 2.388 s, TTFT 223 ms. The client-observed stream rate (118.1 tok/s) is not provider-native decode. Profile: deepseek/deepseek-v4.1-flash via OpenRouter/InferenceNet, Pi thinking off, custom fixture-only carrier. It shares task fixtures and grader but not the Qwen4/Luna runner. Provider sampling, cache behavior, and provider-internal retries are uncontrolled; reported API cost for the matched campaign was $0.01799 (canary excluded; not independently reconciled against billing).</p>
         </section>
 
         <section class="method-grid" aria-label="Methodology and interpretation">
@@ -287,30 +233,30 @@
                 <p class="kicker">INTERPRETATION</p>
                 <h2>Keep the measures separate</h2>
                 <ul>
-                    <li>Task-screen counts record deterministic correctness outcomes. They are not a weighted score or a timing measure.</li>
-                    <li>Short-task medians use three scored trials; CSV-repair attempt medians use six. Failed and unproven attempts remain visible as recorded.</li>
-                    <li>Probe wall, TTFT, and throughput are separate probes. TTFT is request start to first generated stream text—not time to a complete user-visible answer.</li>
-                    <li>The normalized three-clock index averages each median divided by the fastest median for that clock, equally weighted within each displayed local hardware cohort. Lower is faster; it is not an observed end-to-end total.</li>
-                    <li>Main local cohort tables are sorted by that index. Separate short-task, CSV-repair, and probe-wall orders remain visible because each clock answers a different question.</li>
-                    <li>Do not read across different hardware, runtime, sampler, or hosted routes as a controlled model-only comparison.</li>
+                    <li>L2 pass, fail, and unproven outcomes are shown as quality evidence; they are not hidden inside the wall-clock index.</li>
+                    <li>Short-task medians use three scored trials; CSV-repair attempt medians use six. Failed and unproven outcomes remain visible.</li>
+                    <li>Probe wall and TTFT are separate hosted/local response measures. TTFT is request start to first generated stream text—not time to a complete answer. TTFT and decode/stream rates are supporting metrics, not inputs to the index.</li>
+                    <li>The wall-clock index is the equal-weight mean of each profile's short-task, CSV-repair, and probe-wall median divided by that clock's fastest median across all eleven profiles. Lower is faster.</li>
+                    <li>The ranking is timing-driven: strong quality does not offset long wall times. The detail tables provide supporting outcomes and measurements.</li>
                 </ul>
             </article>
             <article class="method evidence-method">
                 <p class="kicker">PROFILE KEY</p>
                 <h2>What each row means</h2>
                 <ul>
-                    <li>The original four single-card comparison rows use llama.cpp b12619; Qwen4 single-card is included as a separately identified runtime/placement profile in the one-card index.</li>
-                    <li>Qwen4 single-card is SSD-backed, with 40/42 layers on GPU0 and two on CPU, using llama-server b1-59b716523.</li>
-                    <li>On dual cards, Nemotron and Qwen3-Next use Ollama 0.40.9; Qwen4 uses a separate two-RTX-3090, 16K-context llama-server profile (build b1-59b716523).</li>
-                    <li>Z13 is reserved as its own device group; its matched wall-clock profile packet is pending.</li>
-                    <li>Luna is hosted through the Pi / OpenAI Codex subscription route, not OpenRouter or local GPU inference. Its single probe reports client stream timing, not provider-native decode.</li>
+                    <li>Single and Dual identify local deployment types; Hosted identifies a provider-routed profile whose model, route, and carrier are named. The global rank does not group or reset by deployment.</li>
+                    <li>Qwen4 has separate Single and Dual measured profiles; its Single profile uses SSD-backed CPU spill.</li>
+                    <li>Qwen3-Next's CSV timing median includes one qualified failure, which remains visible in the detail table.</li>
+                    <li>Luna uses the subscription route. Its probe wall and TTFT are hosted client-side measurements; its approximate 50 tok/s decode/stream rate is owner-estimated, not provider-native.</li>
+                    <li>Qwen3.6 Dual's 18/18 L2 display refers to the existing Single-profile screen; see note 2 for its scope.</li>
+                    <li>The three-task L2 admission screen and timed profile cohort are distinct from the five-task, 90-cell repair matrix below; the DeepSeek row does not claim completion of that matrix.</li>
                 </ul>
             </article>
         </section>
 
         <footer>
             <a href="../../bulkhead-tau/">Bulkhead τ</a>
-            <span>Local Lane · profile-specific evidence · no cross-cohort rank</span>
+            <span>Local Lane · wall-clock index · quality shown separately</span>
         </footer>
     </main>
 </body>

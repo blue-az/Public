@@ -111,7 +111,7 @@ h1 {
 
 .summary-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     margin: 12px 0 18px;
 }
@@ -202,9 +202,14 @@ h1 {
 .power-rankings { border-top: 4px solid var(--gold); background: linear-gradient(145deg, #49391e, #202a3a 62%, #151e2d); }
 .power-rankings .kicker { color: var(--gold-bright); }
 .power-intro { max-width: 1080px; margin: -4px 0 16px; color: var(--muted); }
-.power-table { min-width: 1120px; }
-.power-table td:nth-child(3) { min-width: 250px; }
-.power-table td:nth-child(5) { min-width: 300px; }
+.power-table { min-width: 1240px; }
+.power-table td:nth-child(2) { min-width: 90px; }
+.power-table td:nth-child(7) { min-width: 220px; }
+.deployment-badge { display: inline-flex; align-items: center; padding: 4px 9px; border: 1px solid; border-radius: 999px; font-size: .72rem; font-weight: 750; letter-spacing: .02em; line-height: 1.2; white-space: nowrap; }
+.deployment-single { border-color: rgba(94, 224, 190, .48); background: rgba(94, 224, 190, .11); color: var(--teal-bright); }
+.deployment-dual { border-color: rgba(126, 181, 255, .48); background: rgba(126, 181, 255, .11); color: var(--blue-bright); }
+.deployment-hosted { border-color: rgba(244, 198, 107, .5); background: rgba(244, 198, 107, .12); color: var(--gold-bright); }
+.not-applicable { color: var(--muted); font-style: italic; }
 .power-table .rank-cohort th { min-width: 0; padding: 10px 14px; background: #132d40; color: var(--blue-bright); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
 .power-table .rank-number { color: var(--muted); font-weight: 760; text-align: center; white-space: nowrap; }
 .power-table .rank-index { color: var(--teal-bright); font-size: 1rem; font-weight: 800; white-space: nowrap; }
@@ -213,6 +218,7 @@ h1 {
 .control-matched { color: var(--teal-bright); }
 .control-partial { color: var(--gold-bright); }
 .control-no { color: #ffc1b8; }
+.control-hosted { color: var(--gold-bright); }
 .control-pending { color: var(--muted); }
 .power-table .hosted-rank-row { background: rgba(195, 143, 52, .13) !important; }
 .power-table .hosted-rank-row th { box-shadow: inset 4px 0 var(--gold); }
