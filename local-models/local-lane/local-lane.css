@@ -59,11 +59,21 @@ a { color: var(--blue); }
     border-radius: 999px;
     background: #142d3c;
     color: var(--teal);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: rgba(94, 224, 190, .58);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     letter-spacing: .07em;
+    cursor: pointer;
 }
-
-.eyebrow span { color: var(--muted); padding: 0 .25em; }
+.eyebrow:hover, .eyebrow:focus-visible {
+    border-color: var(--teal-bright);
+    background: #1a3b49;
+    color: var(--teal-bright);
+    text-decoration-color: currentColor;
+}
+.eyebrow:focus-visible { outline: 3px solid rgba(139, 240, 209, .55); outline-offset: 3px; }
+.eyebrow span { color: var(--teal-bright); padding: 0 .25em 0 0; font-size: 1.35em; font-weight: 850; }
 .section-label { margin: 35px 0 0; }
 
 h1, h2, p { margin-top: 0; }
@@ -205,6 +215,10 @@ h1 {
 .power-table { min-width: 1240px; }
 .power-table td:nth-child(2) { min-width: 90px; }
 .power-table td:nth-child(7) { min-width: 220px; }
+.cost-cell { font-size: .82rem; font-weight: 680; white-space: nowrap; }
+.cost-hosted { color: var(--gold-bright); font-weight: 800; }
+.cost-local { color: var(--muted); font-size: .75rem; font-weight: 520; }
+.cost-subscription { color: #f1d79f; font-size: .75rem; font-weight: 650; white-space: normal; }
 .deployment-badge { display: inline-flex; align-items: center; padding: 4px 9px; border: 1px solid; border-radius: 999px; font-size: .72rem; font-weight: 750; letter-spacing: .02em; line-height: 1.2; white-space: nowrap; }
 .deployment-single { border-color: rgba(94, 224, 190, .48); background: rgba(94, 224, 190, .11); color: var(--teal-bright); }
 .deployment-dual { border-color: rgba(126, 181, 255, .48); background: rgba(126, 181, 255, .11); color: var(--blue-bright); }
@@ -255,7 +269,10 @@ thead th span { color: var(--muted); font-size: .7rem; font-weight: 500; letter-
 tbody th { min-width: 230px; font-weight: 680; }
 tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 tbody tr:nth-child(even) { background: rgba(126, 181, 255, .045); }
+tbody tr.z13-provisional-row { background: rgba(126, 181, 255, .10) !important; }
+tbody tr.z13-provisional-row th { box-shadow: inset 4px 0 var(--blue-bright); }
 .profile { color: var(--muted); font-size: .79rem; font-weight: 450; }
+.profile-cost { color: var(--gold-bright); font-weight: 750; }
 td.good { background: rgba(38, 139, 112, .24); color: var(--teal-bright); font-weight: 750; }
 td.mixed { background: rgba(178, 83, 83, .2); color: #ffc1b8; font-weight: 700; }
 td.unproven { background: rgba(176, 127, 42, .23); color: var(--gold-bright); font-weight: 750; }
@@ -276,6 +293,12 @@ sup { color: var(--teal); font-weight: 750; }
 .hosted-results thead th { background: #3a3022; }
 .hosted-cohort { color: var(--gold-bright); }
 .hosted-intro { max-width: 900px; margin: -5px 0 16px; color: #d6c6a7; }
+.hosted-cost-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+.hosted-cost-summary article { display: flex; flex-direction: column; gap: 4px; min-height: 104px; padding: 14px 16px; border: 1px solid #896b39; border-top: 3px solid var(--gold); border-radius: 13px; background: linear-gradient(145deg, rgba(73, 57, 30, .86), rgba(37, 38, 51, .92)); }
+.hosted-cost-summary span { color: #d6c6a7; font-size: .78rem; font-weight: 700; }
+.hosted-cost-summary strong { color: var(--gold-bright); font-size: 1.4rem; line-height: 1.2; }
+.hosted-cost-summary small, .cost-disclaimer { color: var(--muted); font-size: .77rem; }
+.cost-disclaimer { margin: 8px 0 14px; }
 .luna-row { background: rgba(195, 143, 52, .19) !important; }
 .luna-row th { box-shadow: inset 4px 0 var(--gold); }
 .luna-row td { color: #fff0c7; }
@@ -328,6 +351,7 @@ footer a { color: var(--teal); font-weight: 650; text-decoration-thickness: 1px;
 @media (max-width: 760px) {
     .page { width: min(100% - 24px, 1240px); padding-top: 20px; }
     .summary-grid { grid-template-columns: 1fr; gap: 9px; }
+    .hosted-cost-summary { grid-template-columns: 1fr; }
     .summary-card { min-height: 80px; padding: 14px 17px; }
     .summary-value { font-size: 2.3rem; }
     .section-heading { align-items: start; flex-direction: column; gap: 6px; }

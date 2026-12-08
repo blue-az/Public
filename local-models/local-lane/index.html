@@ -4,22 +4,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Local Lane — Workflow Profile Results | Bulkhead τ</title>
-    <meta name="description" content="One overall wall-clock index ranking across single, dual, and hosted model profiles, with quality results shown separately.">
-    <link rel="stylesheet" href="local-lane.css?v=20261206-wall-clock-index-v8">
+    <meta name="description" content="Overall wall-clock rankings, quality outcomes, and observed hosted API costs for single, dual, and hosted model profiles.">
+    <link rel="stylesheet" href="local-lane.css?v=20261207-clickable-back-link-v1">
 </head>
 <body>
     <main class="page">
         <header class="masthead">
-            <a class="eyebrow" href="../">Bulkhead τ <span>·</span> Local models</a>
+            <a class="eyebrow" href="../" aria-label="Back to Local models"><span aria-hidden="true">←</span> Back to Local models</a>
             <p class="section-label">PROFILE-SPECIFIC RESULTS</p>
             <h1>Local Lane</h1>
             <p class="lede">Workflow results by tested profile.</p>
-            <p class="intro">One overall wall-clock index ranking across single, dual, and hosted profiles. Quality outcomes are shown alongside the index, so slow results rank lower even when quality is strong.</p>
+            <p class="intro">One overall wall-clock index ranking across single, dual, and hosted profiles. Two Z13 entries are also shown provisionally using the same global reference medians; their probe prompt/runtime differs, so their scores are not validated global comparisons. Quality outcomes and observed profile costs are shown separately.</p>
             <div class="masthead-foot">
-                <p class="date">Data through 7 December 2026</p>
+                <p class="date">Data through 8 December 2026</p>
                 <span class="no-rank">WALL-CLOCK INDEX · THREE MEASURES</span>
             </div>
         </header>
+
+        <div class="hosted-cost-summary" aria-label="Observed hosted profile costs">
+            <article><span>DeepSeek V4.1 Flash · API</span><strong>$0.01799</strong><small>Full profile packet · canary excluded</small></article>
+            <article><span>Claude Sonnet 4.5 · API</span><strong>$1.24373</strong><small>Full matched-limit profile packet</small></article>
+            <article><span>GPT-6 Luna · subscription</span><strong>Not allocated</strong><small>Subscription cost not assigned per profile</small></article>
+        </div>
+        <p class="cost-disclaimer">Reported API usage, not independently reconciled billing. Local energy use is not metered.</p>
 
         <section class="results power-rankings" aria-labelledby="power-title">
             <div class="section-heading">
@@ -29,9 +36,9 @@
                 </div>
                 <p class="cohort">Lower wall-clock index = faster</p>
             </div>
-            <p class="power-intro">The wall-clock index equally weights each profile’s short-task, CSV-repair, and probe-wall median after normalizing each against that clock’s fastest profile (4.05 s, 5.9455 s, and 1.016 s). It is a relative index, not total elapsed time. Quality is shown separately; it does not offset long wall times.</p>
+            <p class="power-intro">The wall-clock index equally weights each profile’s short-task, CSV-repair, and probe-wall median after normalizing each against the fastest median among the 12 established profiles (4.05 s, 5.9455 s, and 1.016 s). It is a relative index, not total elapsed time. Provisional Z13 rows use these same references but are not validated global comparisons because their probe path differs. Quality and observed cost are shown separately; neither changes the speed rank. API costs are provider-reported for hosted profile packets; local energy and subscription allocation are not measured.</p>
             <p class="scroll-hint">Scroll the ranking table horizontally to see all columns.</p>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Overall wall-clock index rankings across single, dual, and hosted profiles">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Overall wall-clock index rankings, including provisional Z13 rows">
                 <table class="power-table">
                     <caption class="visually-hidden">Overall power rankings by wall-clock index, with TTFT, decode/stream rate, deployment type, and L2 quality outcomes</caption>
                     <thead>
@@ -46,23 +53,27 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="hosted-rank-row"><td class="rank-number">1</td><td><span class="deployment-badge deployment-hosted">Hosted</span></td><th scope="row">DeepSeek V4.1 Flash</th><td class="rank-index">1.45</td><td>223<sup>7</sup></td><td>118.1<sup>7</sup></td><td class="good">18/18 pass<sup>7</sup></td></tr>
+                        <tr class="hosted-rank-row"><td class="rank-number">1</td><td><span class="deployment-badge deployment-hosted">Hosted</span></td><th scope="row">DeepSeek V4.1 Flash<br><span class="profile profile-cost">OpenRouter · $0.01799</span></th><td class="rank-index">1.45</td><td>223<sup>7</sup></td><td>118.1<sup>7</sup></td><td class="good">18/18 pass<sup>7</sup></td></tr>
                         <tr><td class="rank-number">2</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Qwen3.6-35B-A3B</th><td class="rank-index">1.47</td><td>90.7</td><td>140.95</td><td class="good">18/18 pass</td></tr>
                         <tr><td class="rank-number">3</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Nemotron 3.5 Lightning 30B-A3B</th><td class="rank-index">1.63</td><td>74.6</td><td>204.1</td><td class="unproven">16 pass · 2 unproven</td></tr>
                         <tr><td class="rank-number">4</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Qwen3.6-35B-A3B</th><td class="rank-index">1.79</td><td>109.7</td><td>132.98</td><td class="good">18/18 pass<sup>2</sup></td></tr>
                         <tr class="qwen4-row"><td class="rank-number">5</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Qwen4-35B-A3B</th><td class="rank-index">2.08</td><td>173.4</td><td>93.67</td><td class="good">18/18 pass</td></tr>
                         <tr><td class="rank-number">6</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Gemma4-26B</th><td class="rank-index">2.09</td><td>80.6</td><td>105.50</td><td class="mixed">17 pass · 1 fail</td></tr>
                         <tr class="qwen4-row"><td class="rank-number">7</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Qwen4-35B-A3B</th><td class="rank-index">3.25</td><td>220.8</td><td>63.60</td><td class="good">18/18 pass</td></tr>
-                        <tr class="hosted-rank-row"><td class="rank-number">8</td><td><span class="deployment-badge deployment-hosted">Hosted</span></td><th scope="row">GPT-6 Luna</th><td class="rank-index">3.72</td><td>916<sup>5</sup></td><td>~50<sup>4</sup></td><td class="good">18/18 pass<sup>3</sup></td></tr>
-                        <tr><td class="rank-number">9</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Qwen3-Next-80B Instruct</th><td class="rank-index">4.25</td><td>119.8</td><td>95.4</td><td class="unproven">16 pass · 2 unproven</td></tr>
-                        <tr><td class="rank-number">10</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Qwen3.8-27B</th><td class="rank-index">4.55</td><td>194.2</td><td>40.93</td><td class="good">18/18 pass</td></tr>
-                        <tr><td class="rank-number">11</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Inkling-2-Mini UD</th><td class="rank-index">6.42</td><td>307.8</td><td>53.90</td><td class="mixed">17 pass · 1 fail</td></tr>
+                        <tr class="hosted-rank-row"><td class="rank-number">8</td><td><span class="deployment-badge deployment-hosted">Hosted</span></td><th scope="row">Claude Sonnet 4.5<br><span class="profile profile-cost">OpenRouter · $1.24373</span></th><td class="rank-index">3.63</td><td>924<sup>8</sup></td><td>71.45<sup>8</sup></td><td class="good">18/18 pass<sup>8</sup></td></tr>
+                        <tr class="hosted-rank-row"><td class="rank-number">9</td><td><span class="deployment-badge deployment-hosted">Hosted</span></td><th scope="row">GPT-6 Luna</th><td class="rank-index">3.72</td><td>916<sup>5</sup></td><td>~50<sup>4</sup></td><td class="good">18/18 pass<sup>3</sup></td></tr>
+                        <tr><td class="rank-number">10</td><td><span class="deployment-badge deployment-dual">Dual</span></td><th scope="row">Qwen3-Next-80B Instruct</th><td class="rank-index">4.25</td><td>119.8</td><td>95.4</td><td class="unproven">16 pass · 2 unproven</td></tr>
+                        <tr><td class="rank-number">11</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Qwen3.8-27B</th><td class="rank-index">4.55</td><td>194.2</td><td>40.93</td><td class="good">18/18 pass</td></tr>
+                        <tr class="z13-provisional-row"><td class="rank-number">12*</td><td>Z13</td><th scope="row">Qwen3.6-35B-A3B<br><span class="profile">Provisional · Ryzen AI Max 390 / Radeon 8050S · probe path differs</span></th><td class="rank-index">4.72*</td><td>—</td><td>—</td><td class="good">18/18 pass*</td></tr>
+                        <tr class="z13-provisional-row qwen4-row"><td class="rank-number">13*</td><td>Z13</td><th scope="row">Qwen4-35B-A3B<br><span class="profile">Provisional · Ryzen AI Max 390 / Radeon 8050S · probe path differs</span></th><td class="rank-index">5.25*</td><td>—</td><td>—</td><td class="good">18/18 pass*</td></tr>
+                        <tr><td class="rank-number">14</td><td><span class="deployment-badge deployment-single">Single</span></td><th scope="row">Inkling-2-Mini UD</th><td class="rank-index">6.42</td><td>307.8</td><td>53.90</td><td class="mixed">17 pass · 1 fail</td></tr>
                     </tbody>
                 </table>
             </div>
+            <p class="z13-note"><sup>*</sup> Provisional Z13 index values apply the same global reference medians and formula to reported task medians (20.9/27.1 s CAC; 26.55/28.7 s CSV; 4.594/4.309 s prior Ollama probe). The probe prompt/runtime differs from the published fixed-thermostat llama.cpp probe, so these are not validated global comparisons. Indices: Qwen3.6 = (20.9/4.05 + 26.55/5.9455 + 4.594/1.016)/3 = 4.72; Qwen4 = (27.1/4.05 + 28.7/5.9455 + 4.309/1.016)/3 = 5.25. TTFT and decode rate were not supplied. L2 results and timing provenance are reported by the Z13 agent; a fresh replay stopped before requests because Qwen3.6 had a rope-dimension mismatch and Qwen4 was unsupported. Reports: `z13_local_lane_cac_candidate_20261208T051957Z`, `z13_local_lane_256_probe_exact_20261207T221500Z`, `z13_local_lane_direct_256_probe_20261208T004744Z`, `z13_local_lane_probe_replay_20261208T085104Z`. The deployment summary counts below cover the 12 established profiles and exclude these two provisional Z13 rows.</p>
         </section>
 
-        <section class="summary-grid" aria-label="Ranked profiles by deployment">
+        <section class="summary-grid" aria-label="Established ranked profiles by deployment; excludes provisional Z13 rows">
             <article class="summary-card">
                 <span class="summary-value">5</span>
                 <div><h2>Single</h2><p>ranked profiles</p></div>
@@ -72,14 +83,14 @@
                 <div><h2>Dual</h2><p>ranked profiles</p></div>
             </article>
             <article class="summary-card hosted-summary">
-                <span class="summary-value">2</span>
+                <span class="summary-value">3</span>
                 <div><h2>Hosted</h2><p>ranked profiles</p></div>
             </article>
         </section>
 
         <div class="principle-banner">
             <span class="principle-mark" aria-hidden="true">τ</span>
-            <p><strong class="legend-teal">ONE WALL-CLOCK ORDER.</strong> The wall-clock index equally weights short-task, CSV-repair, and probe-wall ratios across all eleven profiles. Quality outcomes are displayed separately; long wall times lower the rank.</p>
+            <p><strong class="legend-teal">ONE WALL-CLOCK ORDER.</strong> Established-profile ranks use the 12-profile reference cohort. The two provisional Z13 rows are included for cumulative context with the same formula, but their probe mismatch prevents validated global comparison.</p>
         </div>
 
         <section class="results single-results" aria-labelledby="single-title">
@@ -188,17 +199,19 @@
                     <p class="kicker">HOSTED-DEPLOYMENT DETAILS</p>
                     <h2 id="hosted-title">Hosted profiles</h2>
                 </div>
-                <p class="cohort hosted-cohort">Pi · Codex subscription and OpenRouter API routes · thinking off</p>
+                <p class="cohort hosted-cohort">Pi · subscription and OpenRouter API routes · thinking off</p>
             </div>
-            <p class="hosted-intro">Provider-specific hosted profiles using the shared L2 fixtures and task definitions. Carrier and route are named per profile; hosted wall times enter the overall index.</p>
+            <p class="hosted-intro">Provider-specific hosted profiles using the shared L2 fixtures and task definitions. Carrier and route are named per profile; hosted wall times enter the overall index. Reported API cost covers each profile packet’s quality screen, timing, and probe; it is not a cost-per-token or price-performance score.</p>
+
             <p class="scroll-hint">Scroll the table horizontally to see all measurements.</p>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Hosted profile outcomes and client-side timing results">
                 <table>
-                    <caption class="visually-hidden">Hosted profile task outcomes and client-side timing samples</caption>
+                    <caption class="visually-hidden">Hosted profile task outcomes, reported API costs, and client-side timing samples</caption>
                     <thead>
                         <tr>
                             <th scope="col">Evidence</th>
                             <th scope="col">L2 quality screen</th>
+                            <th scope="col">Reported profile cost<br><span>API / packet</span></th>
                             <th scope="col">Short task<br><span>median, s</span></th>
                             <th scope="col">CSV repair<br><span>median attempt, s</span></th>
                             <th scope="col">Probe wall<br><span>median, s</span></th>
@@ -209,13 +222,21 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">DeepSeek V4.1 Flash<br><span class="profile">OpenRouter · InferenceNet · Pi fixture carrier</span></th>
+                            <th scope="row">DeepSeek V4.1 Flash<br><span class="profile">OpenRouter · $0.01799 · InferenceNet · Pi fixture carrier</span></th>
                             <td class="good">18/18 pass<sup>7</sup></td>
+                            <td class="cost-cell cost-hosted">$0.01799<sup>7</sup></td>
                             <td>4.05</td><td>5.95</td><td>2.388</td><td>223</td><td>118.1<sup>7</sup></td><td>256 / 256–256</td>
+                        </tr>
+                        <tr class="hosted-rank-row">
+                            <th scope="row">Claude Sonnet 4.5<br><span class="profile">OpenRouter · $1.24373 · fixture carrier</span></th>
+                            <td class="good">18/18 pass<sup>8</sup></td>
+                            <td class="cost-cell cost-hosted">$1.24373<sup>8</sup></td>
+                            <td>8.758</td><td>25.39</td><td>4.535</td><td>924</td><td>71.45<sup>8</sup></td><td>256 / 256–256</td>
                         </tr>
                         <tr class="luna-row">
                             <th scope="row">GPT-6 Luna<br><span class="profile">Hosted subscription · Pi route</span></th>
                             <td class="good">18/18 pass<sup>3</sup></td>
+                            <td class="cost-cell cost-subscription">Subscription; not allocated</td>
                             <td>13.2<sup>6</sup></td><td>15.75<sup>6</sup></td><td>5.350<sup>6</sup></td><td>916<sup>5</sup></td><td>~50<sup>4</sup></td><td>256 / 178–256<sup>6</sup></td>
                         </tr>
                     </tbody>
@@ -225,7 +246,8 @@
             <p class="note"><sup>4</sup> User estimate: Luna's decode/stream rate is ~50 tok/s. This is not provider-native telemetry.</p>
             <p class="note"><sup>5</sup> Luna TTFT is a hosted client-side dispatch-to-first-text measurement, not directly apples-to-apples with local TTFT. The full-response wall-clock time is the user-visible completion measure used in the index.</p>
             <p class="note"><sup>6</sup> Matched task timing: one warm-up plus n=3/n=6 scored trials; all nine scored trials passed. Same task fixtures, runner, grader, timing boundary, and schedule as Qwen4; provider sampling and caching remain uncontrolled. Probe: one warm-up plus five scored fixed-prompt calls; response-wall median 5.350 s (range 5.126–6.443), TTFT median 916 ms; output tokens median 256 (range 178–256), all within the 256-token cap. Wall and TTFT are hosted client-side measurements; provider-native decode telemetry is unavailable.</p>
-            <p class="note"><sup>7</sup> DeepSeek L2: 18/18 across ambiguous-anchor, strict-log-format, and csv-summarize-repair (six trials each); all cells passed route, cost, and integrity checks. Timing: one warm-up plus three scored short-task trials and one warm-up plus six scored CSV-repair trials; all nine scored tasks passed. Probe: one warm-up plus five scored calls, all returning 256 tokens; response-wall median 2.388 s, TTFT 223 ms. The client-observed stream rate (118.1 tok/s) is not provider-native decode. Profile: deepseek/deepseek-v4.1-flash via OpenRouter/InferenceNet, Pi thinking off, custom fixture-only carrier. It shares task fixtures and grader but not the Qwen4/Luna runner. Provider sampling, cache behavior, and provider-internal retries are uncontrolled; reported API cost for the matched campaign was $0.01799 (canary excluded; not independently reconciled against billing).</p>
+            <p class="note"><sup>7</sup> DeepSeek L2: 18/18 across ambiguous-anchor, strict-log-format, and csv-summarize-repair (six trials each); all cells passed route, cost, and integrity checks. Timing: one warm-up plus three scored short-task trials and one warm-up plus six scored CSV-repair trials; all nine scored tasks passed. Probe: one warm-up plus five scored calls, all returning 256 tokens; response-wall median 2.388 s, TTFT 223 ms. The client-observed stream rate (118.1 tok/s) is not provider-native decode. Profile: deepseek/deepseek-v4.1-flash via OpenRouter/InferenceNet, Pi thinking off, custom fixture-only carrier. It shares task fixtures and grader but not the Qwen4/Luna runner. Provider sampling, cache behavior, and provider-internal retries are uncontrolled; reported API cost for this profile packet was $0.01799 (canary excluded; not independently reconciled against billing).</p>
+            <p class="note"><sup>8</sup> Sonnet 4.5 L2: 18/18 (six trials each on the same three tasks), in a fresh matched-limit profile; timing and probe use the same task definitions and 256-token probe as DeepSeek. Profile: anthropic/claude-sonnet-4.5 via OpenRouter, with the upstream route pinned and verified. Reported profile API cost $1.24373; 4,096 output tokens/call and 65,536 request bytes/call matched DeepSeek, while the quality-call ceiling was nine rather than eight. Probe rate is client-observed, not provider-native decode. Provider sampling, cache behavior, network latency, and provider-internal retries are uncontrolled; cost is reported usage, not independently reconciled billing.</p>
         </section>
 
         <section class="method-grid" aria-label="Methodology and interpretation">
@@ -236,8 +258,8 @@
                     <li>L2 pass, fail, and unproven outcomes are shown as quality evidence; they are not hidden inside the wall-clock index.</li>
                     <li>Short-task medians use three scored trials; CSV-repair attempt medians use six. Failed and unproven outcomes remain visible.</li>
                     <li>Probe wall and TTFT are separate hosted/local response measures. TTFT is request start to first generated stream text—not time to a complete answer. TTFT and decode/stream rates are supporting metrics, not inputs to the index.</li>
-                    <li>The wall-clock index is the equal-weight mean of each profile's short-task, CSV-repair, and probe-wall median divided by that clock's fastest median across all eleven profiles. Lower is faster.</li>
-                    <li>The ranking is timing-driven: strong quality does not offset long wall times. The detail tables provide supporting outcomes and measurements.</li>
+                    <li>The wall-clock index is the equal-weight mean of each profile's short-task, CSV-repair, and probe-wall median divided by that clock's fastest median among 12 established profiles. Lower is faster; provisional Z13 values use those same references but are not validated global comparisons.</li>
+                    <li>The ranking is timing-driven: strong quality does not offset long wall times. Observed API costs are shown for hosted packets; local energy and subscription cost allocation are unmeasured and are not comparable in this table.</li>
                 </ul>
             </article>
             <article class="method evidence-method">
